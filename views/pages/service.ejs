@@ -1,0 +1,67 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%- include('../partials/page-banner', { heading: svc.h1, sub: svc.eyebrow, image: svc.pageImage, imageAlt: svc.name + ' – Vedic astrology consultation in Mumbai' }) %>
+
+<section class="section">
+  <div class="container svc-intro">
+    <div>
+      <p class="eyebrow"><%= svc.eyebrow %></p>
+      <h2 class="title"><%= svc.h2 %></h2>
+      <% svc.intro.forEach(p => { %><p><%= p %></p><% }) %>
+      <div class="btn-row">
+        <a href="<%= site.bookingUrl %>" target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a>
+        <a href="<%= site.phoneHref %>" class="btn btn--outline">Call <%= site.phoneDisplay %></a>
+      </div>
+    </div>
+    <aside class="svc-side">
+      <img src="<%= svc.image %>" alt="<%= svc.name %>" width="400" height="400" loading="lazy">
+      <div class="svc-side__box">
+        <h3>Book a <%= svc.name %> Session</h3>
+        <p>Online (call / video) or at our Andheri East office.</p>
+        <button class="btn btn--primary btn--block" data-open-modal>Enquire Now</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section dark-grad highlights">
+  <div class="container">
+    <div class="section-head"><h2 class="title title--light"><%= svc.highlightsTitle %></h2></div>
+    <div class="highlights__grid">
+      <% svc.highlights.forEach(h => { %>
+      <div class="hl-card"><span class="hl-card__star"><svg class="ico"><use href="#i-star"/></svg></span><h3><%= h[0] %></h3><p><%= h[1] %></p></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <h2 class="title"><%= svc.detailTitle %></h2>
+    <% svc.detail.forEach(p => { %><p><%= p %></p><% }) %>
+    <% if (svc.list) { %>
+    <ul class="check-list">
+      <% svc.list.forEach(l => { %><li><svg class="ico"><use href="#i-check"/></svg><%= l %></li><% }) %>
+    </ul>
+    <% } %>
+    <p>Ready to begin? <a href="/contact/">Contact us</a> or choose one of our <a href="/#pricing">consultation plans</a>.</p>
+  </div>
+</section>
+
+<section class="section related">
+  <div class="container">
+    <div class="section-head"><h2 class="title title--orange">Explore Other Services</h2></div>
+    <div class="services-grid services-grid--3">
+      <% others.forEach(s => { %>
+      <a class="svc-card svc-card--light" href="/<%= s.slug %>/">
+        <span class="svc-card__img"><img src="<%= s.image %>" alt="<%= s.name %>" width="300" height="300" loading="lazy"></span>
+        <h3><%= s.name %></h3><p><%= s.short %></p>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/sections', { which: 'cta' }) %>
+<%- include('../partials/footer') %>

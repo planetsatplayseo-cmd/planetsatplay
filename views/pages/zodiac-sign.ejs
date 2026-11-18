@@ -1,0 +1,64 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%- include('../partials/page-banner', { heading: z.name + ' Zodiac Sign', sub: z.hindi + ' Rashi · ' + z.dates }) %>
+
+<article class="section">
+  <div class="container sign">
+    <div class="sign__main">
+      <div class="sign__facts">
+        <div class="zodiac-card zodiac-card--static">
+          <span class="zodiac-card__icon"><img src="/images/zodiac/<%= z.img %>" alt="<%= z.name %> zodiac symbol" width="110" height="86" data-glyph="<%= z.symbol %>"></span>
+          <h2><%= z.name %></h2><p><%= z.dates %></p>
+        </div>
+        <dl>
+          <div><dt>Symbol</dt><dd><%= z.symbol %></dd></div>
+          <div><dt>Vedic name</dt><dd><%= z.hindi %></dd></div>
+          <div><dt>Element</dt><dd><%= z.element %></dd></div>
+          <div><dt>Quality</dt><dd><%= z.quality %></dd></div>
+          <div><dt>Ruling planet</dt><dd><%= z.ruler %></dd></div>
+        </dl>
+      </div>
+
+      <h2 class="title title--sm"><%= z.name %> Personality</h2>
+      <p>People born under <%= z.name %> (<%= z.hindi %>) are typically <%= z.traits %>. As a <%= z.element.toLowerCase() %> sign ruled by <%= z.ruler %>, <%= z.name %> energy shapes how you think, feel and act — although your full birth chart, ascendant and Moon sign add important detail.</p>
+
+      <h2 class="title title--sm">Strengths</h2>
+      <p>Natural strengths of <%= z.name %> include <%= z.strengths %>. When these qualities are channelled well, they become the foundation for success in work and relationships.</p>
+
+      <h2 class="title title--sm">Challenges</h2>
+      <p><%= z.name %> natives may need to watch out for <%= z.challenges %>. Awareness of these tendencies — and well-timed remedies during difficult planetary periods — helps turn them into growth.</p>
+
+      <h2 class="title title--sm">Career &amp; Money</h2>
+      <p>Fields that often suit <%= z.name %> include <%= z.career %>. The 10th house, its lord and your running dasha in your own chart give the most accurate career guidance.</p>
+
+      <h2 class="title title--sm">Love &amp; Marriage</h2>
+      <p>Compatibility depends on far more than the Sun sign. For marriage, a detailed <a href="/matching-of-horoscope/">kundli matching</a> compares Moon signs, Venus, Mars, the 7th house and Guna Milan for both partners.</p>
+
+      <h2 class="title title--sm">Remedies &amp; Guidance for <%= z.name %></h2>
+      <p>Remedies such as mantras for <%= z.ruler %>, suitable gemstones and charity are recommended only after studying your individual chart. <a href="/contact/">Consult Alka Chaturvedi</a> for personalised guidance.</p>
+
+      <nav class="sign__pager" aria-label="Other signs">
+        <a href="/zodiac-signs/<%= prev.slug %>/">‹ <%= prev.name %></a>
+        <a href="/zodiac-signs/">All Signs</a>
+        <a href="/zodiac-signs/<%= next.slug %>/"><%= next.name %> ›</a>
+      </nav>
+    </div>
+    <aside class="svc-side">
+      <div class="svc-side__box">
+        <h3>Get Your Personal <%= z.name %> Reading</h3>
+        <p>Your exact chart reveals far more than your Sun sign.</p>
+        <button class="btn btn--primary btn--block" data-open-modal>Book Consultation</button>
+      </div>
+      <div class="svc-side__box">
+        <h3>Services</h3>
+        <ul class="side-links">
+          <% services.forEach(s => { %><li><a href="/<%= s.slug %>/"><%= s.name %></a></li><% }) %>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</article>
+
+<%- include('../partials/sections', { which: 'cta' }) %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,21 @@
+<%#  params: heading, image (optional), sub (optional) %>
+<section class="page-banner">
+  <div class="page-banner__text container">
+    <div>
+      <h1><%= heading %></h1>
+      <% if (typeof sub !== 'undefined' && sub) { %><p class="page-banner__sub"><%= sub %></p><% } %>
+      <% if (meta.crumbs) { %>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <% meta.crumbs.forEach((c, i) => { %>
+            <li><% if (i < meta.crumbs.length - 1) { %><a href="<%= c.path %>"><%= c.name %></a><% } else { %><span aria-current="page"><%= c.name %></span><% } %></li>
+          <% }) %>
+        </ol>
+      </nav>
+      <% } %>
+    </div>
+  </div>
+  <% if (typeof image !== 'undefined' && image) { %>
+  <div class="page-banner__img"><img src="<%= image %>" alt="<%= typeof imageAlt !== 'undefined' ? imageAlt : heading %>" width="700" height="520" fetchpriority="high"></div>
+  <% } %>
+</section>

@@ -1,0 +1,63 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<% if (page === '404') { %>
+  <section class="section notfound">
+    <div class="container narrow center">
+      <p class="notfound__code">404</p>
+      <h1 class="title">This page is lost among the stars</h1>
+      <p>The page you are looking for may have moved. Try one of these instead:</p>
+      <div class="btn-row center"><a class="btn btn--primary" href="/">Home</a><a class="btn btn--outline" href="/services/">Our Services</a><a class="btn btn--outline" href="/contact/">Contact Us</a></div>
+    </div>
+  </section>
+
+<% } else if (page === 'thank-you') { %>
+  <%- include('../partials/page-banner', { heading: 'Thank You!' }) %>
+  <section class="section">
+    <div class="container narrow center">
+      <h2 class="title title--sm">Your request has been received</h2>
+      <p>Thank you for reaching out to Planets At Play. We will contact you shortly to confirm your consultation. For an immediate response, call <a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a> or <a href="<%= site.whatsapp %>" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+      <a class="btn btn--primary" href="/">Back to Home</a>
+    </div>
+  </section>
+
+<% } else if (page === 'privacy') { %>
+  <%- include('../partials/page-banner', { heading: 'Privacy Policy' }) %>
+  <section class="section legal">
+    <div class="container narrow">
+      <p>This Privacy Policy explains how <%= site.legalName %> (“we”, “us”) handles information you share through <%= site.baseUrl.replace('https://', '') %>.</p>
+      <h2>Information we collect</h2>
+      <p>When you submit a form, call, email or message us, we may collect your name, phone number, email address, birth details (date, time and place of birth) and the questions you share. We also collect basic, anonymous usage data (such as pages visited) to improve the website.</p>
+      <h2>How we use it</h2>
+      <p>Your details are used only to respond to your enquiry, prepare your astrological consultation or report, and communicate with you about your booking. Birth details are treated as confidential.</p>
+      <h2>Sharing</h2>
+      <p>We do not sell or rent your personal information. We share it only with service providers needed to run the website and bookings (for example email or form providers) or where required by law.</p>
+      <h2>Cookies &amp; analytics</h2>
+      <p>The website may use essential cookies and analytics tools (such as Google Analytics) that collect anonymous information. You can disable cookies in your browser settings.</p>
+      <h2>Your rights</h2>
+      <p>You may ask us to access, correct or delete your personal information at any time by writing to <a href="mailto:<%= site.email %>"><%= site.email %></a>.</p>
+      <h2>Contact</h2>
+      <p><%= site.legalName %>, <%= site.address.full %>. Phone: <a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a>.</p>
+    </div>
+  </section>
+
+<% } else if (page === 'terms') { %>
+  <%- include('../partials/page-banner', { heading: 'Terms & Conditions' }) %>
+  <section class="section legal">
+    <div class="container narrow">
+      <p>By booking a consultation or using this website you agree to the following terms.</p>
+      <h2>Nature of the service</h2>
+      <p>Astrology consultations, predictions and remedies are offered for guidance and self-reflection. They are not a substitute for professional medical, legal, financial or psychological advice, and outcomes cannot be guaranteed.</p>
+      <h2>Bookings &amp; payments</h2>
+      <p>Consultation fees are listed on the website and are payable in advance unless agreed otherwise. Appointment times are confirmed by our team after booking.</p>
+      <h2>Rescheduling &amp; refunds</h2>
+      <p>Please inform us at least 24 hours in advance to reschedule. Fees for completed consultations or delivered written reports are non-refundable.</p>
+      <h2>Accuracy of details</h2>
+      <p>The accuracy of a reading depends on the correctness of the birth details you provide.</p>
+      <h2>Contact</h2>
+      <p>Questions about these terms? Email <a href="mailto:<%= site.email %>"><%= site.email %></a> or call <a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a>.</p>
+    </div>
+  </section>
+<% } %>
+
+<%- include('../partials/footer') %>

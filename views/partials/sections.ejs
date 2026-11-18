@@ -1,0 +1,134 @@
+<%# Usage: include('../partials/sections', { which: 'services' | 'trust' | 'pricing' | 'zodiac' | 'cta' | 'faq' }) %>
+
+<% if (which === 'services') { %>
+<section class="section services-sec" id="services">
+  <div class="container">
+    <div class="services-box">
+      <div class="section-head">
+        <h2 class="title title--orange"><%= typeof servicesHeading !== 'undefined' ? servicesHeading : 'Our Astrological Services' %></h2>
+        <p>Our astrology services are designed to address life's most challenging problems with accuracy and confidentiality.</p>
+      </div>
+      <div class="services-grid">
+        <% services.forEach(s => { %>
+        <a class="svc-card" href="/<%= s.slug %>/">
+          <span class="svc-card__img"><img src="<%= s.image %>" alt="<%= s.name %> – Vedic astrology service in Mumbai" width="300" height="300" loading="lazy"></span>
+          <h3><%= s.name %></h3>
+          <p><%= s.short %></p>
+        </a>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (which === 'trust') { %>
+<section class="section dark-grad trust">
+  <div class="container trust__grid">
+    <div>
+      <h2 class="title title--light">We Are The Most Trustworthy</h2>
+      <ul class="trust__list">
+        <% trust.forEach(t => { %>
+        <li>
+          <span class="trust__icon"><img src="<%= t.icon %>" alt="" width="90" height="90" loading="lazy"></span>
+          <div><h3><%= t.title %></h3><p><%= t.text %></p></div>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+    <div class="trust__photo"><img src="/images/About-Home.jpg" alt="Astrologer Alka Chaturvedi during an online consultation at her Andheri East office" width="420" height="560" loading="lazy"></div>
+  </div>
+  <div class="trust__arrow" aria-hidden="true"></div>
+</section>
+<% } %>
+
+<% if (which === 'pricing') { %>
+<section class="section pricing" id="pricing">
+  <div class="container pricing__grid">
+    <% plans.forEach(p => { %>
+    <article class="plan <%= p.featured ? 'plan--featured' : '' %>">
+      <h3><%= p.name %></h3>
+      <p class="plan__sub"><%= p.sub %></p>
+      <p class="plan__price"><sup>₹</sup><%= p.price %></p>
+      <p class="plan__per">/One Time</p>
+      <ul>
+        <% p.features.forEach(f => { %><li><%= f %></li><% }) %>
+      </ul>
+      <a class="btn <%= p.featured ? 'btn--light' : 'btn--primary' %>" href="<%= site.bookingUrl %>" target="_blank" rel="noopener">Book Appointment</a>
+    </article>
+    <% }) %>
+    <div class="pricing__intro">
+      <h2 class="title">Pricing Plan</h2>
+      <span class="divider"></span>
+      <p>Our Astrology Consultation Plans are designed to provide accurate insights and personalized guidance through expert astrological analysis.</p>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (which === 'zodiac') { %>
+<section class="section dark-grad zodiac-sec">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Zodiac Sign</p>
+      <h2 class="title title--light">Understand Your Life Through Your Zodiac Sign</h2>
+      <p class="light">Your zodiac sign reveals powerful insights about your personality, strengths, challenges, and life path. Discover what the stars say about your destiny and how planetary movements influence your future.</p>
+    </div>
+    <div class="zodiac-grid">
+      <% zodiac.forEach(z => { %>
+      <a class="zodiac-card" href="/zodiac-signs/<%= z.slug %>/">
+        <span class="zodiac-card__icon"><img src="/images/zodiac/<%= z.img %>" alt="<%= z.name %> zodiac symbol" width="90" height="70" loading="lazy" data-glyph="<%= z.symbol %>"></span>
+        <h3><%= z.name %></h3>
+        <p><%= z.dates %></p>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (which === 'cta') { %>
+<% const ctaLocation = typeof location !== 'undefined' && location; %>
+<section class="cta">
+  <div class="container cta__inner">
+    <h2>Ready To Transform Your Life?</h2>
+    <p>Don't let confusion, stress, or uncertainty control your future. Get Vedic astrology guidance from <%= site.astrologer %> <%= ctaLocation ? `online for people in ${ctaLocation.city}` : 'in Mumbai or online' %>. Your consultation can help you reflect on your questions and choices.</p>
+    <a class="btn btn--soft" href="<%= site.phoneHref %>">Talk To Astrologer Today</a>
+  </div>
+</section>
+<% } %>
+
+<% if (which === 'faq') { %>
+<% const twoFaqColumns = faqs.length === 12; %>
+<section class="section faq">
+  <div class="container faq__inner <%= twoFaqColumns ? 'faq__inner--wide' : '' %>">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="title">Frequently Asked Questions</h2>
+    </div>
+    <% if (twoFaqColumns) { %>
+    <div class="faq__list faq__list--two-col">
+      <% for (let column = 0; column < 2; column++) { %>
+      <div class="faq__column">
+        <% faqs.slice(column * 6, column * 6 + 6).forEach((f, i) => { %>
+        <details <%= column === 0 && i === 0 ? 'open' : '' %>>
+          <summary><%= f.q %></summary>
+          <p><%= f.a %></p>
+        </details>
+        <% }) %>
+      </div>
+      <% } %>
+    </div>
+    <% } else { %>
+    <div class="faq__list">
+      <% faqs.forEach((f, i) => { %>
+      <details <%= i === 0 ? 'open' : '' %>>
+        <summary><%= f.q %></summary>
+        <p><%= f.a %></p>
+      </details>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+</section>
+<% } %>

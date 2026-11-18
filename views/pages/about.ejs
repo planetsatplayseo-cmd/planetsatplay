@@ -1,0 +1,57 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%- include('../partials/page-banner', { heading: 'About Us', image: '/images/About-Home.jpg', imageAlt: 'Astrologer Alka Chaturvedi at her office in Andheri East, Mumbai' }) %>
+
+<section class="section">
+  <div class="container about-home__grid">
+    <div class="about-home__img">
+      <span class="shape" aria-hidden="true"></span>
+      <img src="/images/pic-33.png" alt="Alka Chaturvedi – Vedic astrologer and intuitive consultant" width="560" height="560" loading="lazy">
+    </div>
+    <div class="about-home__text">
+      <p class="eyebrow">Unraveling The Mysteries of the Universe | Planets at Play</p>
+      <h2 class="title">Meet Alka Chaturvedi</h2>
+      <p>For as long as she can remember, Alka Chaturvedi has been fascinated by the stars. What began as curiosity grew into a lifelong calling. She went on to study Vedic astrology, numerology, birth chart interpretation and planetary remedies in depth.</p>
+      <p>Her aim has never been only to predict events, but to help people understand the deeper meaning behind what they are experiencing — and to choose their next step with clarity and confidence.</p>
+      <ul class="chev-list">
+        <% aboutServices.forEach(s => { %><li><svg class="ico"><use href="#i-chev"/></svg><%= s %></li><% }) %>
+      </ul>
+      <a href="<%= site.bookingUrl %>" target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a>
+    </div>
+  </div>
+</section>
+
+<% const st = site.stats; const statItems = [
+  [st.years, '+', 'Years of Experience'],
+  [st.clients, '+', 'Satisfied Clients'],
+  [st.services, '+', 'Astrology Services'],
+  [st.repeatPercent, '%', 'Repeat Clients'],
+].filter(s => s[0] !== null && s[0] !== undefined); %>
+<% if (statItems.length) { %>
+<section class="stats dark-grad">
+  <div class="container stats__grid">
+    <% statItems.forEach(s => { %>
+      <div class="stat"><span class="stat__num" data-count="<%= s[0] %>"><%= s[0] %></span><span class="stat__suf"><%= s[1] %></span><p><%= s[2] %></p></div>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<section class="section what-we-do">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">What We Do</p>
+      <h2 class="title">Vedic Guidance for Every Stage of Life</h2>
+    </div>
+    <p>At Planets At Play we use Vedic astrology and detailed birth chart analysis to bring clarity to the questions that matter most — career, relationships, health, finances, education, marriage and personal growth.</p>
+    <p>Our consultations look beyond surface-level predictions. We study the placement and strength of each planet in your chart, your running dasha and current transits to understand the root cause of a challenge rather than only its symptoms.</p>
+    <p>Where it helps, we suggest personalised and practical remedies — mantras, gemstones, simple rituals, charity and lifestyle guidance — aimed at restoring balance and supporting the positive influences in your chart.</p>
+    <p>If you are facing an important decision or a period of uncertainty, we invite you to <a href="/contact/">get in touch</a> for honest, compassionate guidance.</p>
+  </div>
+</section>
+
+<%- include('../partials/sections', { which: 'services' }) %>
+<%- include('../partials/sections', { which: 'faq' }) %>
+<%- include('../partials/sections', { which: 'cta' }) %>
+<%- include('../partials/footer') %>

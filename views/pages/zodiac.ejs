@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%- include('../partials/page-banner', { heading: 'Zodiac Signs', sub: 'Dates, elements, ruling planets and life tendencies of all 12 signs.' }) %>
+
+<%- include('../partials/sections', { which: 'zodiac' }) %>
+
+<section class="section">
+  <div class="container narrow">
+    <h2 class="title">Sun Sign vs Moon Sign (Rashi) in Vedic Astrology</h2>
+    <p>The dates above are the popular Western (tropical) Sun-sign dates. In Vedic astrology your <strong>Rashi</strong> is usually your Moon sign, calculated from the sidereal zodiac using your exact date, time and place of birth — so it can differ from the Sun sign you read in newspapers.</p>
+    <p>A complete picture comes from your full birth chart: the ascendant (lagna), the Moon’s nakshatra and the placement of all nine planets. <a href="/birth-chart-reading/">Book a birth chart reading</a> to learn your true Rashi, ascendant and nakshatra.</p>
+    <div class="table-wrap">
+      <table class="zodiac-table">
+        <thead><tr><th>Sign</th><th>Rashi</th><th>Dates</th><th>Element</th><th>Ruling Planet</th></tr></thead>
+        <tbody>
+          <% zodiac.forEach(z => { %>
+          <tr><td><a href="/zodiac-signs/<%= z.slug %>/"><%= z.symbol %> <%= z.name %></a></td><td><%= z.hindi %></td><td><%= z.dates %></td><td><%= z.element %></td><td><%= z.ruler %></td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/sections', { which: 'cta' }) %>
+<%- include('../partials/footer') %>

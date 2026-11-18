@@ -1,0 +1,47 @@
+<form class="enquiry" action="/contact/" method="post" novalidate>
+  <input type="hidden" name="source" value="<%= source %>">
+  <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="enquiry__grid">
+    <label class="field">
+      <span>Your Name *</span>
+      <input type="text" name="name" required autocomplete="name" value="<%= form.name || '' %>">
+      <% if (errors.name) { %><small class="err"><%= errors.name %></small><% } %>
+    </label>
+    <label class="field">
+      <span>Phone Number *</span>
+      <input type="tel" name="phone" required autocomplete="tel" value="<%= form.phone || '' %>">
+      <% if (errors.phone) { %><small class="err"><%= errors.phone %></small><% } %>
+    </label>
+    <label class="field">
+      <span>Your Email</span>
+      <input type="email" name="email" autocomplete="email" value="<%= form.email || '' %>">
+      <% if (errors.email) { %><small class="err"><%= errors.email %></small><% } %>
+    </label>
+    <label class="field">
+      <span>Service</span>
+      <select name="service">
+        <option value="">Select a service</option>
+        <% ['Birth Chart Reading','Forecast','Matching of Horoscope','Muhurat','Vastu Shastra Consultation','Manglik Dosha','Tarot Reading','Palm Reading','Online Consultation Plan (₹2500)','Personal Consultation Plan (₹5100)','Written Astrology Package (₹11000)','Other'].forEach(o => { %>
+          <option <%= form.service === o ? 'selected' : '' %>><%= o %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label class="field">
+      <span>Date of Birth</span>
+      <input type="date" name="dob" value="<%= form.dob || '' %>">
+    </label>
+    <label class="field">
+      <span>Time of Birth</span>
+      <input type="time" name="tob" value="<%= form.tob || '' %>">
+    </label>
+    <label class="field field--full">
+      <span>Place of Birth</span>
+      <input type="text" name="pob" placeholder="City, State, Country" value="<%= form.pob || '' %>">
+    </label>
+    <label class="field field--full">
+      <span>Your Message</span>
+      <textarea name="message" rows="4" placeholder="Tell us what you would like guidance on"><%= form.message || '' %></textarea>
+    </label>
+  </div>
+  <button type="submit" class="btn btn--primary btn--block">Send Request</button>
+</form>

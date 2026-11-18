@@ -1,0 +1,25 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%- include('../partials/page-banner', {
+  heading: 'Online Astrology Consultations Across India',
+  sub: 'Consult Alka Chaturvedi by phone or video. In-person appointments are available at the Andheri East, Mumbai office.'
+}) %>
+
+<section class="section">
+  <div class="container">
+    <div class="narrow">
+      <h2 class="title">Find Online Astrology Consultations by City</h2>
+      <p>Planets At Play is based in Andheri East, Mumbai. People in the cities below can enquire about a remote phone or video consultation; these listings do not indicate a local office.</p>
+    </div>
+    <ul class="side-links">
+      <% locations.forEach((item) => { %>
+      <li><a href="<%= item.slug === 'mumbai' ? '/' : `/astrologer-in-${item.slug}/` %>"><%= item.city === 'Mumbai' ? 'Astrologer in Mumbai (in person or online)' : `Online astrologer in ${item.city}` %></a></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<%- include('../partials/sections', { which: 'services' }) %>
+<%- include('../partials/sections', { which: 'cta' }) %>
+<%- include('../partials/footer') %>

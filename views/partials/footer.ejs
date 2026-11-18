@@ -1,0 +1,61 @@
+</main>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href="/" class="logo" aria-label="<%= site.name %> – Home"><img src="<%= site.images.logo %>" alt="Planets At Play logo" width="200" height="56" loading="lazy" data-fallback="logo"></a>
+      <p><%= site.tagline %>. Vedic astrology consultations by <%= site.astrologer %> in Andheri East, Mumbai and online worldwide.</p>
+      <div class="footer__social">
+        <a href="<%= site.social.facebook %>" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico"><use href="#i-fb"/></svg></a>
+        <a href="<%= site.social.instagram %>" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
+        <a href="<%= site.social.youtube %>" target="_blank" rel="noopener" aria-label="YouTube"><svg class="ico"><use href="#i-yt"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h2 class="footer__title">Our Services</h2>
+      <ul class="footer__links">
+        <% services.forEach(s => { %><li><a href="/<%= s.slug %>/"><%= s.name %></a></li><% }) %>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer__title">Quick Links</h2>
+      <ul class="footer__links">
+        <li><a href="/about/">About Us</a></li>
+        <li><a href="/zodiac-signs/">Zodiac Signs</a></li>
+        <li><a href="/astrologers-in-india/">Online Consultations by City</a></li>
+        <li><a href="/reviews/">Reviews</a></li>
+        <li><a href="/contact/">Contact Us</a></li>
+        <li><a href="/sitemap/">Sitemap</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer__title">Contact Us</h2>
+      <address class="footer__contact">
+        <a href="mailto:<%= site.email %>"><svg class="ico"><use href="#i-mail"/></svg><%= site.email %></a>
+        <a href="<%= site.phoneHref %>"><svg class="ico"><use href="#i-phone"/></svg><%= site.phone %></a>
+        <a href="<%= site.mapLink %>" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg><span><%= site.address.full %></span></a>
+      </address>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>Copyright © <%= year %> <%= site.name %>. All rights reserved.</p>
+    <p><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a></p>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="<%= site.whatsapp %>" target="_blank" rel="noopener" aria-label="WhatsApp us"><svg class="ico"><use href="#i-wa"/></svg></a>
+<a class="call-float" href="<%= site.phoneHref %>" aria-label="Call <%= site.phoneDisplay %>"><svg class="ico"><use href="#i-phone"/></svg></a>
+<button class="to-top" id="toTop" aria-label="Back to top">⌃</button>
+
+<div class="modal" id="talkModal" role="dialog" aria-modal="true" aria-labelledby="talkTitle" hidden>
+  <div class="modal__box">
+    <button class="modal__close" data-close-modal aria-label="Close">×</button>
+    <p class="eyebrow">Let's Talk</p>
+    <h2 id="talkTitle">Book Your Consultation</h2>
+    <%- include('enquiry-form', { source: 'popup', form: {}, errors: {} }) %>
+  </div>
+</div>
+
+<script src="/js/main.js?v=<%= assetV %>" defer></script>
+</body>
+</html>

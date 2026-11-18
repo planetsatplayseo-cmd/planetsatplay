@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="<%= site.lang %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= meta.title %></title>
+  <meta name="description" content="<%= meta.description %>">
+  <% if (meta.keywords) { %><meta name="keywords" content="<%= meta.keywords %>"><% } %>
+  <meta name="robots" content="<%= meta.robots %>">
+  <meta name="author" content="<%= site.astrologer %>">
+  <link rel="canonical" href="<%= meta.canonical %>">
+  <link rel="alternate" hreflang="en-IN" href="<%= meta.canonical %>">
+  <link rel="alternate" hreflang="x-default" href="<%= meta.canonical %>">
+
+  <!-- Local SEO geo tags -->
+  <meta name="geo.region" content="IN-MH">
+  <meta name="geo.placename" content="Andheri East, Mumbai">
+  <meta name="geo.position" content="<%= site.geo.lat %>;<%= site.geo.lng %>">
+  <meta name="ICBM" content="<%= site.geo.lat %>, <%= site.geo.lng %>">
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="<%= site.locale %>">
+  <meta property="og:type" content="<%= meta.type %>">
+  <meta property="og:site_name" content="<%= site.legalName %>">
+  <meta property="og:title" content="<%= meta.title %>">
+  <meta property="og:description" content="<%= meta.description %>">
+  <meta property="og:url" content="<%= meta.canonical %>">
+  <meta property="og:image" content="<%= meta.image %>">
+  <meta property="og:image:alt" content="<%= meta.title %>">
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= meta.title %>">
+  <meta name="twitter:description" content="<%= meta.description %>">
+  <meta name="twitter:image" content="<%= meta.image %>">
+
+  <% if (site.verification.google) { %><meta name="google-site-verification" content="<%= site.verification.google %>"><% } %>
+  <% if (site.verification.bing) { %><meta name="msvalidate.01" content="<%= site.verification.bing %>"><% } %>
+
+  <meta name="theme-color" content="<%= site.themeColor %>">
+  <link rel="icon" href="<%= site.images.favicon %>" type="image/jpeg">
+  <link rel="apple-touch-icon" href="<%= site.images.favicon %>">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="/css/style.css?v=<%= assetV %>">
+  <% if (typeof preload !== 'undefined' && preload) { %><link rel="preload" as="image" href="<%= preload %>" fetchpriority="high"><% } %>
+
+  <script type="application/ld+json"><%- meta.jsonld %></script>
+
+  <% if (site.gaId) { %>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=<%= site.gaId %>"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','<%= site.gaId %>');</script>
+  <% } %>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>

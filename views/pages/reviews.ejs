@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%- include('../partials/page-banner', { heading: 'Client Reviews', sub: 'What our clients say about their consultations with Alka Chaturvedi.' }) %>
+
+<section class="section">
+  <div class="container">
+    <% if (reviews.length) { %>
+    <div class="reviews-grid">
+      <% reviews.forEach(r => { %>
+      <figure class="review">
+        <div class="review__stars" aria-label="<%= r.rating || 5 %> out of 5 stars"><% for (let i = 0; i < (r.rating || 5); i++) { %><svg class="ico"><use href="#i-star"/></svg><% } %></div>
+        <blockquote><p><%= r.text %></p></blockquote>
+        <figcaption><strong><%= r.name %></strong><% if (r.location) { %> · <%= r.location %><% } %><% if (r.service) { %><br><small><%= r.service %></small><% } %></figcaption>
+      </figure>
+      <% }) %>
+    </div>
+    <% } else { %>
+    <div class="reviews-empty">
+      <h2 class="title title--sm">Our clients’ experiences</h2>
+      <p>We are collecting verified client reviews. Read our latest reviews on Google, or share your own experience after your consultation.</p>
+    </div>
+    <% } %>
+
+    <div class="review-cta">
+      <h2 class="title title--sm">Consulted with us? Share your experience</h2>
+      <p>Your feedback helps others find honest astrological guidance.</p>
+      <div class="btn-row">
+        <% if (site.googleReviewUrl) { %>
+          <a class="btn btn--primary" href="<%= site.googleReviewUrl %>" target="_blank" rel="noopener">Write a Google Review</a>
+        <% } else { %>
+          <a class="btn btn--primary" href="<%= site.mapLink %>" target="_blank" rel="noopener">See Us on Google</a>
+        <% } %>
+        <a class="btn btn--outline" href="<%= site.social.facebook %>" target="_blank" rel="noopener">Review on Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/sections', { which: 'trust' }) %>
+<%- include('../partials/sections', { which: 'cta' }) %>
+<%- include('../partials/footer') %>

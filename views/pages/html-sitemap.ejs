@@ -1,0 +1,21 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-banner', { heading: 'Sitemap' }) %>
+<section class="section">
+  <div class="container sitemap-cols">
+    <div><h2 class="title title--sm">Main Pages</h2>
+      <ul class="side-links">
+        <li><a href="/">Home</a></li><li><a href="/about/">About Us</a></li><li><a href="/services/">Services</a></li>
+        <li><a href="/astrologers-in-india/">Online Consultations by City</a></li>
+        <li><a href="/reviews/">Reviews</a></li><li><a href="/contact/">Contact Us</a></li>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>
+      </ul></div>
+    <div><h2 class="title title--sm">Services</h2>
+      <ul class="side-links"><% services.forEach(s => { %><li><a href="/<%= s.slug %>/"><%= s.name %></a></li><% }) %></ul></div>
+    <div><h2 class="title title--sm">Zodiac Signs</h2>
+      <ul class="side-links"><li><a href="/zodiac-signs/">All Zodiac Signs</a></li><% zodiac.forEach(z => { %><li><a href="/zodiac-signs/<%= z.slug %>/"><%= z.name %></a></li><% }) %></ul></div>
+    <div><h2 class="title title--sm">Astrologer by City</h2>
+      <ul class="side-links"><% locations.forEach((location) => { %><li><a href="<%= location.slug === 'mumbai' ? '/' : `/astrologer-in-${location.slug}/` %>"><%= location.city %></a></li><% }) %></ul></div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

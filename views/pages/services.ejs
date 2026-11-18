@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%- include('../partials/page-banner', { heading: 'Our Services', sub: 'Vedic astrology consultations in Andheri East, Mumbai — in person, by phone or video call.' }) %>
+
+<%- include('../partials/sections', { which: 'services', servicesHeading: 'Our Astrological Services' }) %>
+
+<section class="section">
+  <div class="container svc-rows">
+    <% services.forEach((s, i) => { %>
+    <article class="svc-row <%= i % 2 ? 'svc-row--rev' : '' %>">
+      <div class="svc-row__img"><img src="<%= s.image %>" alt="<%= s.name %> by astrologer Alka Chaturvedi" width="460" height="460" loading="lazy"></div>
+      <div>
+        <p class="eyebrow"><%= s.eyebrow %></p>
+        <h2 class="title title--sm"><%= s.name %></h2>
+        <p><%= s.intro[0] %></p>
+        <a class="btn btn--primary" href="/<%= s.slug %>/">Learn More</a>
+      </div>
+    </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('../partials/sections', { which: 'pricing' }) %>
+<%- include('../partials/sections', { which: 'faq' }) %>
+<%- include('../partials/sections', { which: 'cta' }) %>
+<%- include('../partials/footer') %>

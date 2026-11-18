@@ -1,0 +1,53 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%- include('../partials/page-banner', { heading: 'Contact Us', sub: 'Get in touch with us — we’d love to hear from you.' }) %>
+
+<section class="section">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <p class="eyebrow">Get in touch with us!</p>
+      <h2 class="title">We'd Love To Hear From You</h2>
+      <div class="info-card">
+        <span class="info-card__icon"><svg class="ico"><use href="#i-phone"/></svg></span>
+        <div><h3>Phone Numbers</h3><a href="<%= site.phoneHref %>"><%= site.phone %></a></div>
+      </div>
+      <div class="info-card">
+        <span class="info-card__icon"><svg class="ico"><use href="#i-pin"/></svg></span>
+        <div><h3>Office Address</h3><address><%= site.address.full %></address></div>
+      </div>
+      <div class="info-card">
+        <span class="info-card__icon"><svg class="ico"><use href="#i-mail"/></svg></span>
+        <div><h3>Office Email</h3><a href="mailto:<%= site.email %>"><%= site.email %></a></div>
+      </div>
+      <div class="info-card">
+        <span class="info-card__icon"><svg class="ico"><use href="#i-wa"/></svg></span>
+        <div><h3>Contact Us Anytime!</h3><p>Take the first step — leave the rest to us. <a href="<%= site.whatsapp %>" target="_blank" rel="noopener">WhatsApp us</a>.</p></div>
+      </div>
+    </div>
+    <div class="contact__form" id="enquiry">
+      <h2 class="title title--sm">Send Us a Message</h2>
+      <% if (Object.keys(errors).length) { %><p class="form-alert" role="alert">Please correct the highlighted fields.</p><% } %>
+      <%- include('../partials/enquiry-form', { source: 'contact-page', form, errors }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section dark-grad">
+  <div class="container narrow">
+    <p class="eyebrow eyebrow--light">Find clarity, guidance, and balance for your life</p>
+    <h2 class="title title--light">Contact Planets At Play</h2>
+    <p class="light">We offer compassionate Vedic astrology consultations tailored to your birth chart and the planetary influences currently at work in your life — so you can make decisions with more confidence and peace of mind.</p>
+    <ul class="check-list check-list--light">
+      <% contactServices.forEach(s => { %><li><svg class="ico"><use href="#i-check"/></svg><%= s %></li><% }) %>
+    </ul>
+    <p class="light">Reach out today and take an informed, positive step forward.</p>
+  </div>
+</section>
+
+<section class="map">
+  <iframe src="<%= site.mapEmbed %>" title="Map – Planets At Play, OIA House, Chakala, Andheri East, Mumbai" width="100%" height="420" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+</section>
+
+<%- include('../partials/sections', { which: 'services', servicesHeading: 'Our Services' }) %>
+<%- include('../partials/footer') %>
