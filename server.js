@@ -46,8 +46,11 @@ app.use(compression());
 
 /* ---------- Canonical URL enforcement (301s) ---------- */
 app.use((req, res, next) => {
-  // 1. Force canonical host + https in production (e.g. www -> apex)
-  if (IS_PROD && process.env.ENFORCE_CANONICAL_HOST !== 'false') {
+  // Vercel preview deployments (*.vercel.app previews) must never be indexed
+  if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production') res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  // 1. Force canonical host + https in production (e.g. www -> apex).
+  //    On Vercel this is skipped – Vercel handles https and domain redirects itself.
+  if (IS_PROD && !process.env.VERCEL && process.env.ENFORCE_CANONICAL_HOST !== 'false') {
     const canonicalHost = new URL(site.baseUrl).host;
     if (req.headers.host && (req.headers.host !== canonicalHost || req.protocol !== 'https')) {
       return res.redirect(301, site.baseUrl + req.originalUrl);
@@ -449,7 +452,7 @@ app.get(['/sitemap.xml', '/sitemap_index.xml', '/page-sitemap.xml'], (req, res) 
 });
 
 app.get('/robots.txt', (req, res) => {
-  const allowIndex = process.env.ALLOW_INDEXING !== 'false';
+  const allowIndex = process.env.ALLOW_INDEXING !== 'false' && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production');
   res.type('text/plain').send(
     allowIndex
       ? `User-agent: *\nAllow: /\nDisallow: /thank-you/\n\nSitemap: ${seo.abs('/sitemap.xml')}\n`

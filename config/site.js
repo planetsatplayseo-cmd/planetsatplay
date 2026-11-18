@@ -6,7 +6,12 @@
 require('dotenv').config();
 
 const site = {
-  baseUrl: (process.env.SITE_URL || 'https://planetsatplay.in').replace(/\/$/, ''),
+  // SITE_URL wins if set. On Vercel without SITE_URL, the project's production address
+  // (e.g. https://planetsatplay.vercel.app) is used automatically.
+  baseUrl: (
+    process.env.SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'https://planetsatplay.in')
+  ).replace(/\/$/, ''),
   name: 'Planets At Play',
   legalName: 'Planets At Play – Alka Chaturvedi',
   astrologer: 'Alka Chaturvedi',
