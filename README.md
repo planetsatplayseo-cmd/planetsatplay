@@ -41,7 +41,7 @@ All form submissions are saved to `data/enquiries/enquiries.jsonl`. Fill the `SM
 
 ## Deploying
 
-Any Node 18+ host works (VPS with PM2 + Nginx, Render, Railway, Hostinger Node, etc.).
+Any Node 18++ host works (VPS with PM2 + Nginx, Render, Railway, Hostinger Node, etc.).
 
 ```bash
 NODE_ENV=production pm2 start server.js --name planetsatplay
