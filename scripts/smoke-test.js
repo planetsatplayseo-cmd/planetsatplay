@@ -100,6 +100,27 @@ const server = app.listen(0, async () => {
     });
   }
 
+  // Every page except the contact form (and its thank-you step) shows 12 FAQs as 6 + 6,
+  // the FAQPage schema matches the visible questions, and no two pages share the same FAQ set.
+  const faqSets = new Map();
+  for (const p of pages.filter((x) => x !== '/contact/' && x !== '/thank-you/')) {
+    const r = await get(p);
+    const visible = [...r.body.matchAll(/<summary>([\s\S]*?)<\/summary>/g)].map((m) => m[1].trim());
+    ok(visible.length === 12, `${p} shows ${visible.length} FAQs (expected 12)`);
+    const cols = [...r.body.matchAll(/<div class="faq__column">([\s\S]*?)<\/div>/g)];
+    ok(cols.length === 2 && cols.every((c) => (c[1].match(/<summary>/g) || []).length === 6), `${p} FAQs are not 6 + 6`);
+    const graph = JSON.parse((r.body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1] || '{}')['@graph'] || [];
+    const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
+    ok(faqNode && faqNode.mainEntity.length === 12, `${p} FAQPage schema missing or not 12 questions`);
+    const key = visible.join('|');
+    ok(!faqSets.has(key) || p.startsWith('/astrologer-in-'), `${p} reuses the FAQ set of ${faqSets.get(key)}`);
+    faqSets.set(key, p);
+    ok(graph.some((n) => n.speakable), `${p} WebPage has no speakable`);
+  }
+  const contact = await get('/contact/');
+  ok(!/class="section faq"/.test(contact.body), '/contact/ should not show FAQs');
+  console.log('✓ FAQ checks (12 per page, 6 + 6, schema, uniqueness)');
+
   const bad = await get('/contact/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'name=A&phone=1' });
   ok(bad.status === 422, 'invalid form should 422'); console.log(`${bad.status === 422 ? '✓' : '✗'} POST /contact/ validation`);
   const good = await get('/contact/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'name=Test+User&phone=%2B91+9999999999&email=t%40e.com&service=Forecast&source=smoke-test' });

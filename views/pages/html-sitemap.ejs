@@ -18,4 +18,5 @@
       <ul class="side-links"><% locations.forEach((location) => { %><li><a href="<%= location.slug === 'mumbai' ? '/' : `/astrologer-in-${location.slug}/` %>"><%= location.city %></a></li><% }) %></ul></div>
   </div>
 </section>
+<%- include('../partials/sections', { which: 'faq' }) %>
 <%- include('../partials/footer') %>

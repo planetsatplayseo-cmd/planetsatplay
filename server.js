@@ -8,6 +8,7 @@ const rateLimit = require('express-rate-limit');
 
 const site = require('./config/site');
 const content = require('./data/content');
+const faqData = require('./data/faqs');
 const { locations, onlineLocations } = require('./data/locations');
 const seo = require('./lib/seo');
 const mailer = require('./lib/mailer');
@@ -15,7 +16,8 @@ const mailer = require('./lib/mailer');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
+// lastmod / dateModified: the date the page content last changed (set in config/site.js), not the deploy date.
+const CONTENT_DATE = site.contentUpdated;
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -109,7 +111,12 @@ app.get(Object.keys(legacy), (req, res) => res.redirect(301, legacy[req.path]));
 app.get(['/wp-admin/', '/wp-login.php', '/xmlrpc.php', '/feed/', '/comments/feed/'], (req, res) => res.redirect(301, '/'));
 
 /* ---------- Pages ---------- */
-const { services, faqs, homeFaqs, zodiac } = content;
+// The About portrait is downloaded by `npm run fetch-assets`; fall back to an existing image if it is missing.
+const ABOUT_IMAGE = fs.existsSync(path.join(__dirname, 'public/images/pic-33.png'))
+  ? { src: '/images/pic-33.png', width: 560, height: 560 }
+  : { src: '/images/about-new.png', width: 500, height: 483 };
+
+const { services, homeFaqs, zodiac } = content;
 
 app.get('/', (req, res) => {
   res.render('pages/home', {
@@ -120,7 +127,7 @@ app.get('/', (req, res) => {
         'Consult astrologer Alka Chaturvedi in Andheri East, Mumbai or online for Vedic astrology, kundli reading, marriage matching and muhurat. Call +91 98210 14802.',
       keywords: 'astrologer in Mumbai, Vedic astrologer in Mumbai, astrologer in Andheri East, kundli reading Mumbai, horoscope matching, muhurat, Alka Chaturvedi',
       image: '/images/banner_new_1.png',
-      schema: [seo.servicesList(), seo.faqPage(homeFaqs)],
+      schema: [seo.servicesList(), seo.faqPage(homeFaqs, '/')],
     }),
     ...content,
     faqs: homeFaqs,
@@ -138,9 +145,12 @@ app.get('/about/', (req, res) => {
       image: '/images/About-Home.jpg',
       pageType: 'AboutPage',
       crumbs: [{ name: 'About Us', path: '/about/' }],
-      schema: [seo.faqPage(faqs)],
+      schema: [seo.faqPage(faqData.about, '/about/')],
     }),
     ...content,
+    aboutImage: ABOUT_IMAGE,
+    faqs: faqData.about,
+    faqHeading: 'About Alka Chaturvedi – FAQs',
   });
 });
 
@@ -155,9 +165,11 @@ app.get('/services/', (req, res) => {
       image: '/images/birth-chart-reding.jpg.jpeg',
       pageType: 'CollectionPage',
       crumbs: [{ name: 'Services', path: '/services/' }],
-      schema: [seo.servicesList(), seo.faqPage(faqs)],
+      schema: [seo.servicesList(), seo.faqPage(faqData.servicesPage, '/services/')],
     }),
     ...content,
+    faqs: faqData.servicesPage,
+    faqHeading: 'Astrology Services – FAQs',
   });
 });
 
@@ -173,9 +185,11 @@ services.forEach((svc) => {
         keywords: svc.keywords,
         image: svc.pageImage,
         crumbs: [{ name: 'Services', path: '/services/' }, { name: svc.name, path: `/${svc.slug}/` }],
-        schema: [seo.serviceSchema(svc)],
+        schema: [seo.serviceSchema(svc), seo.faqPage(faqData.serviceFaqs[svc.slug], `/${svc.slug}/`)],
       }),
       ...content,
+      faqs: faqData.serviceFaqs[svc.slug],
+      faqHeading: `${svc.name} – FAQs`,
     });
   });
 });
@@ -200,9 +214,11 @@ app.get('/astrologers-in-india/', (req, res) => {
       keywords: 'online astrologer India, online astrology consultation cities, Vedic astrologer online',
       pageType: 'CollectionPage',
       crumbs: [{ name: 'Online Consultations by City', path: '/astrologers-in-india/' }],
-      schema: [itemList],
+      schema: [itemList, seo.faqPage(faqData.locationIndex, '/astrologers-in-india/')],
     }),
     ...content,
+    faqs: faqData.locationIndex,
+    faqHeading: 'Online Consultations – FAQs',
   });
 });
 
@@ -275,7 +291,7 @@ onlineLocations.forEach((location) => {
         ],
         schema: [
           seo.onlineLocationServiceSchema({ path: pagePath, city: location.city, description }),
-          seo.faqPage(locationFaqs),
+          seo.faqPage(locationFaqs, pagePath),
         ],
       }),
       ...content,
@@ -292,11 +308,14 @@ app.get('/zodiac-signs/', (req, res) => {
       description:
         'Dates, elements, ruling planets, strengths and career tendencies of all 12 zodiac signs, Aries to Pisces, explained by Vedic astrologer Alka Chaturvedi.',
       keywords: 'zodiac signs dates, rashi, sun sign traits, Vedic astrology signs, zodiac compatibility',
-      image: '/images/Leo.png',
+      image: '/images/zodiac/Leo.png',
       pageType: 'CollectionPage',
       crumbs: [{ name: 'Zodiac Signs', path: '/zodiac-signs/' }],
+      schema: [seo.faqPage(faqData.zodiacIndex, '/zodiac-signs/')],
     }),
     ...content,
+    faqs: faqData.zodiacIndex,
+    faqHeading: 'Zodiac Signs – FAQs',
   });
 });
 
@@ -319,9 +338,14 @@ app.get('/zodiac-signs/:slug/', (req, res, next) => {
       image: `/images/zodiac/${z.img}`,
       type: 'article',
       crumbs: [{ name: 'Zodiac Signs', path: '/zodiac-signs/' }, { name: z.name, path: p }],
-      schema: [seo.article({ path: p, headline: `${z.name} Zodiac Sign: Traits, Career & Remedies`, description, image: `/images/zodiac/${z.img}` })],
+      schema: [
+        seo.article({ path: p, headline: `${z.name} Zodiac Sign: Traits, Career & Remedies`, description, image: `/images/zodiac/${z.img}` }),
+        seo.faqPage(faqData.zodiacSigns[z.slug], p),
+      ],
     }),
     ...content,
+    faqs: faqData.zodiacSigns[z.slug],
+    faqHeading: `${z.name} (${z.hindi} Rashi) – FAQs`,
   });
 });
 
@@ -335,8 +359,11 @@ app.get('/reviews/', (req, res) => {
         'Read what clients say about their astrology consultations with Alka Chaturvedi at Planets At Play, Andheri East, Mumbai, and share your own experience.',
       keywords: 'Planets At Play reviews, Alka Chaturvedi reviews, astrologer Mumbai reviews',
       crumbs: [{ name: 'Reviews', path: '/reviews/' }],
+      schema: [seo.faqPage(faqData.reviews, '/reviews/')],
     }),
     ...content,
+    faqs: faqData.reviews,
+    faqHeading: 'Client Reviews – FAQs',
   });
 });
 
@@ -397,22 +424,28 @@ app.get('/thank-you/', (req, res) => {
 app.get('/privacy-policy/', (req, res) => {
   res.render('pages/simple', {
     page: 'privacy',
-    meta: seo.meta({ path: '/privacy-policy/', title: 'Privacy Policy | Planets At Play', description: 'How Planets At Play collects, uses and protects your personal and birth details.', crumbs: [{ name: 'Privacy Policy', path: '/privacy-policy/' }] }),
+    meta: seo.meta({ path: '/privacy-policy/', title: 'Privacy Policy | Planets At Play', description: 'How Planets At Play, Mumbai collects, uses and protects your personal details and birth details when you book an astrology consultation.', crumbs: [{ name: 'Privacy Policy', path: '/privacy-policy/' }], schema: [seo.faqPage(faqData.privacy, '/privacy-policy/')] }),
+    faqs: faqData.privacy,
+    faqHeading: 'Privacy – FAQs',
   });
 });
 
 app.get('/terms-and-conditions/', (req, res) => {
   res.render('pages/simple', {
     page: 'terms',
-    meta: seo.meta({ path: '/terms-and-conditions/', title: 'Terms & Conditions | Planets At Play', description: 'Terms and conditions for astrology consultations and reports from Planets At Play, Mumbai.', crumbs: [{ name: 'Terms & Conditions', path: '/terms-and-conditions/' }] }),
+    meta: seo.meta({ path: '/terms-and-conditions/', title: 'Terms & Conditions | Planets At Play', description: 'Terms for astrology consultations and written reports from Planets At Play, Mumbai: fees, advance payment, rescheduling and refunds.', crumbs: [{ name: 'Terms & Conditions', path: '/terms-and-conditions/' }], schema: [seo.faqPage(faqData.terms, '/terms-and-conditions/')] }),
+    faqs: faqData.terms,
+    faqHeading: 'Terms & Conditions – FAQs',
   });
 });
 
 app.get('/sitemap/', (req, res) => {
   res.render('pages/html-sitemap', {
-    meta: seo.meta({ path: '/sitemap/', title: 'Sitemap | Planets At Play', description: 'Browse every page on the Planets At Play website: astrology services, zodiac sign guides, reviews, contact details and policies.', crumbs: [{ name: 'Sitemap', path: '/sitemap/' }] }),
+    meta: seo.meta({ path: '/sitemap/', title: 'Sitemap | Planets At Play', description: 'Browse every page on the Planets At Play website: astrology services, zodiac sign guides, reviews, contact details and policies.', crumbs: [{ name: 'Sitemap', path: '/sitemap/' }], schema: [seo.faqPage(faqData.htmlSitemap, '/sitemap/')] }),
     ...content,
     locations,
+    faqs: faqData.htmlSitemap,
+    faqHeading: 'Using This Website – FAQs',
   });
 });
 
@@ -442,7 +475,7 @@ app.get(['/sitemap.xml', '/sitemap_index.xml', '/page-sitemap.xml'], (req, res) 
     sitemapUrls()
       .map(
         (u) =>
-          `  <url>\n    <loc>${seo.abs(u.loc)}</loc>\n    <lastmod>${BUILD_DATE}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>` +
+          `  <url>\n    <loc>${seo.abs(u.loc)}</loc>\n    <lastmod>${CONTENT_DATE}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>` +
           (u.image ? `\n    <image:image><image:loc>${seo.abs(u.image)}</image:loc></image:image>` : '') +
           '\n  </url>'
       )
@@ -451,11 +484,16 @@ app.get(['/sitemap.xml', '/sitemap_index.xml', '/page-sitemap.xml'], (req, res) 
   res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(xml);
 });
 
+// Search engines and AI answer engines (GEO / AEO) are explicitly welcome; only the form thank-you page is excluded.
+const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot',
+  'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'Bingbot', 'CCBot', 'Amazonbot', 'meta-externalagent'];
 app.get('/robots.txt', (req, res) => {
   const allowIndex = process.env.ALLOW_INDEXING !== 'false' && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production');
   res.type('text/plain').send(
     allowIndex
-      ? `User-agent: *\nAllow: /\nDisallow: /thank-you/\n\nSitemap: ${seo.abs('/sitemap.xml')}\n`
+      ? `User-agent: *\nAllow: /\nDisallow: /thank-you/\n\n` +
+          AI_CRAWLERS.map((bot) => `User-agent: ${bot}\nAllow: /\nDisallow: /thank-you/\n`).join('\n') +
+          `\nSitemap: ${seo.abs('/sitemap.xml')}\n`
       : 'User-agent: *\nDisallow: /\n'
   );
 });
@@ -472,14 +510,24 @@ app.get('/site.webmanifest', (req, res) => {
   });
 });
 
-// llms.txt – helps AI search engines (ChatGPT, Perplexity, Gemini) understand the site (GEO / AI SEO)
+// llms.txt – a plain-text brief for AI answer engines (ChatGPT, Perplexity, Gemini, Claude): GEO / AI SEO.
+// Includes the business facts, every service with its summary, and the key Q&As, all generated from site data.
 app.get('/llms.txt', (req, res) => {
+  const qa = (list) => list.map((f) => `- Q: ${f.q}\n  A: ${f.a}`).join('\n');
   res.type('text/plain').send(
     `# ${site.legalName}\n\n> ${site.defaultDescription}\n\n` +
-      `Astrologer: ${site.astrologer}\nAddress: ${site.address.full}\nPhone: ${site.phoneDisplay}\nEmail: ${site.email}\n` +
-      `Consultation plans: ${content.plans.map((p) => `${p.name} ₹${p.price}`).join('; ')}\n` +
-      `In-person consultations: ${site.address.locality}, ${site.address.city}\n` +
-      `Online consultation locations: ${locations.map((location) => location.city).join(', ')}\n\n## Pages\n` +
+      `## Key facts\n` +
+      `- Astrologer: ${site.astrologer} (Vedic astrology / Jyotish)\n- Address: ${site.address.full}\n- Phone / WhatsApp: ${site.phoneDisplay}\n- Email: ${site.email}\n` +
+      `- Consultation modes: in person (Andheri East, Mumbai), telephone, Google Meet, Zoom\n- Languages: English, Hindi, Marathi\n` +
+      `- Consultation plans: ${content.plans.map((p) => `${p.name} ₹${p.price}`).join('; ')}\n` +
+      `- In-person consultations: ${site.address.locality}, ${site.address.city}\n` +
+      `- Online consultation locations: ${locations.map((location) => location.city).join(', ')}\n\n` +
+      `## Services\n` +
+      services.map((s) => `- [${s.name}](${seo.abs(`/${s.slug}/`)}): ${s.description}`).join('\n') +
+      `\n\n## Frequently asked questions\n${qa(homeFaqs)}\n` +
+      services.map((s) => `\n### ${s.name}\n${qa(faqData.serviceFaqs[s.slug])}`).join('\n') +
+      `\n\n### Fees & policies\n${qa(faqData.servicesPage.slice(2, 6))}\n${qa(faqData.terms.slice(3, 8))}\n` +
+      `\n## Pages\n` +
       sitemapUrls().map((u) => `- ${seo.abs(u.loc)}`).join('\n') + '\n'
   );
 });

@@ -19,6 +19,9 @@ const site = {
   defaultTitle: 'Best Astrologer in Mumbai | Alka Chaturvedi – Planets At Play',
   defaultDescription:
     'Alka Chaturvedi, Vedic astrologer in Andheri East, Mumbai: kundli reading, forecasts, kundli matching & muhurat. Online or in person. Call +91 98210 14802.',
+  // Date the page content was last reviewed/updated. Used for sitemap <lastmod> and Article dateModified.
+  // Update it whenever you change page copy.
+  contentUpdated: '2026-11-19',
   locale: 'en_IN',
   lang: 'en-IN',
   themeColor: '#DB7117',

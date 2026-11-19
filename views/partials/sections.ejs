@@ -99,21 +99,24 @@
 <% } %>
 
 <% if (which === 'faq') { %>
-<% const twoFaqColumns = faqs.length === 12; %>
-<section class="section faq">
+<%# 12 FAQs → two columns of six (left: 1–6, right: 7–12); stacked on mobile. Same list feeds the FAQPage schema. %>
+<% const faqList = (typeof pageFaqs !== 'undefined' && pageFaqs) ? pageFaqs : faqs; %>
+<% const faqTitle = (typeof faqHeading !== 'undefined' && faqHeading) ? faqHeading : 'Frequently Asked Questions'; %>
+<% const twoFaqColumns = faqList.length === 12; %>
+<section class="section faq" id="faq" aria-labelledby="faq-heading">
   <div class="container faq__inner <%= twoFaqColumns ? 'faq__inner--wide' : '' %>">
     <div class="section-head">
       <p class="eyebrow">FAQ</p>
-      <h2 class="title">Frequently Asked Questions</h2>
+      <h2 class="title" id="faq-heading"><%= faqTitle %></h2>
     </div>
     <% if (twoFaqColumns) { %>
     <div class="faq__list faq__list--two-col">
       <% for (let column = 0; column < 2; column++) { %>
       <div class="faq__column">
-        <% faqs.slice(column * 6, column * 6 + 6).forEach((f, i) => { %>
+        <% faqList.slice(column * 6, column * 6 + 6).forEach((f, i) => { %>
         <details <%= column === 0 && i === 0 ? 'open' : '' %>>
           <summary><%= f.q %></summary>
-          <p><%= f.a %></p>
+          <p class="faq__answer"><%= f.a %></p>
         </details>
         <% }) %>
       </div>
@@ -121,10 +124,10 @@
     </div>
     <% } else { %>
     <div class="faq__list">
-      <% faqs.forEach((f, i) => { %>
+      <% faqList.forEach((f, i) => { %>
       <details <%= i === 0 ? 'open' : '' %>>
         <summary><%= f.q %></summary>
-        <p><%= f.a %></p>
+        <p class="faq__answer"><%= f.a %></p>
       </details>
       <% }) %>
     </div>

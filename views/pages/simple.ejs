@@ -60,4 +60,7 @@
   </section>
 <% } %>
 
+<% if (page === 'privacy' || page === 'terms') { %>
+<%- include('../partials/sections', { which: 'faq' }) %>
+<% } %>
 <%- include('../partials/footer') %>
