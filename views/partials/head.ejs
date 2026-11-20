@@ -32,6 +32,7 @@
   <meta name="twitter:title" content="<%= meta.title %>">
   <meta name="twitter:description" content="<%= meta.description %>">
   <meta name="twitter:image" content="<%= meta.image %>">
+  <meta name="google-site-verification" content="iVJg3YhBTFXUnvDiEEdNGbNAoDouaY3fyBDsdq2LaUI" />
 
   <% if (site.verification.google) { %><meta name="google-site-verification" content="<%= site.verification.google %>"><% } %>
   <% if (site.verification.bing) { %><meta name="msvalidate.01" content="<%= site.verification.bing %>"><% } %>
@@ -53,6 +54,7 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=<%= site.gaId %>"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','<%= site.gaId %>');</script>
   <% } %>
+
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
