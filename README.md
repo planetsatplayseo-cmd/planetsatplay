@@ -7,7 +7,7 @@ Rebuild of **planetsatplay.in** (Alka Chaturvedi, Vedic astrologer, Andheri East
 ```bash
 npm install          # also downloads the original images from planetsatplay.in into public/images
 cp .env.example .env # edit values
-npm start            # http://localhost:3000
+npm start            # http://localhost:3000 
 npm test             # checks every page: status, title, description, canonical, H1, JSON-LD, redirects, form
 ```
 
