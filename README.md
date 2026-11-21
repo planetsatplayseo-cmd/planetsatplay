@@ -19,7 +19,7 @@ If any image fails to download, run `npm run fetch-assets` again, or copy it fro
 |---|---|
 | `/` | Home – hero slider, ticker, about, destiny, services, trust, pricing, zodiac, CTA |
 | `/about/` | About Alka Chaturvedi, What We Do, FAQ |
-| `/services/` | All services + pricing + FAQ |
+| `/services/` | All services + pricing + FAQ | 
 | `/birth-chart-reading/` `/forecast/` `/matching-of-horoscope/` `/muhurat/` | Service detail pages |
 | `/zodiac-signs/` + 12 sign pages (`/zodiac-signs/aries/` …) | New SEO content hub |
 | `/reviews/` | Reviews (was a dead `#` link on the old site) |
