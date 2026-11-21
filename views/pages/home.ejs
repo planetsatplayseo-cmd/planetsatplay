@@ -79,6 +79,57 @@
   </div>
 </section>
 
+<% if (isLocationPage && typeof cityContent !== 'undefined' && cityContent) { %>
+<section class="section city-guide" aria-labelledby="city-guide-heading">
+  <div class="container">
+    <div class="city-guide__head">
+      <p class="eyebrow">Astrology guidance for <%= location.city %>, <%= cityContent.state %></p>
+      <h2 class="title" id="city-guide-heading"><%= cityContent.heading %></h2>
+      <p><%= cityContent.intro %></p>
+      <p><%= cityContent.local %></p>
+    </div>
+
+    <h3 class="city-guide__sub">Consultation topics for people in <%= location.city %></h3>
+    <div class="city-guide__grid">
+      <% cityContent.focus.forEach((f) => { const svc = services.find((s) => s.slug === f.service); %>
+      <article class="city-card">
+        <h4><%= f.title %></h4>
+        <p><%= f.text %></p>
+        <% if (svc) { %><a href="/<%= svc.slug %>/">About <%= svc.name %> →</a><% } %>
+      </article>
+      <% }) %>
+    </div>
+
+    <div class="city-guide__row">
+      <aside class="city-tip">
+        <h3>Birth-details tip for <%= location.city %></h3>
+        <p><%= cityContent.tip %></p>
+      </aside>
+      <div class="city-facts">
+        <h3>At a glance</h3>
+        <dl>
+          <dt>Consultation mode</dt><dd>Phone or video call from <%= location.city %></dd>
+          <dt>In-person office</dt><dd><%= site.address.locality %>, <%= site.address.city %> only</dd>
+          <dt>Languages</dt><dd>English, Hindi, Marathi</dd>
+          <dt>What to keep ready</dt><dd>Date, exact time and place of birth</dd>
+        </dl>
+      </div>
+    </div>
+
+    <% if (cityContent.nearby.length) { %>
+    <nav class="city-nearby" aria-label="Online consultations in nearby cities">
+      <h3>Online consultations near <%= location.city %></h3>
+      <ul>
+        <% cityContent.nearby.forEach((n) => { %><li><a href="/astrologer-in-<%= n.slug %>/">Astrologer in <%= n.city %></a></li><% }) %>
+        <li><a href="/">Astrologer in Mumbai (in person)</a></li>
+        <li><a href="/astrologers-in-india/">All cities</a></li>
+      </ul>
+    </nav>
+    <% } %>
+  </div>
+</section>
+<% } %>
+
 <%- include('../partials/sections', { which: 'faq' }) %>
 <%- include('../partials/sections', { which: 'cta' }) %>
 <%- include('../partials/footer') %>

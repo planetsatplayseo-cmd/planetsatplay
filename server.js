@@ -10,6 +10,7 @@ const site = require('./config/site');
 const content = require('./data/content');
 const faqData = require('./data/faqs');
 const { locations, onlineLocations } = require('./data/locations');
+const { getLocationContent } = require('./data/location-content');
 const seo = require('./lib/seo');
 const mailer = require('./lib/mailer');
 
@@ -18,6 +19,7 @@ const PORT = process.env.PORT || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 // lastmod / dateModified: the date the page content last changed (set in config/site.js), not the deploy date.
 const CONTENT_DATE = site.contentUpdated;
+const LOCATIONS_DATE = site.locationsUpdated || site.contentUpdated;
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -276,15 +278,18 @@ onlineLocations.forEach((location) => {
       a: `In-person appointments are available only at the Planets At Play office in Andheri East, Mumbai. Consultations for ${location.city} are available remotely by phone or video.`,
     },
   ];
+  const cityContent = getLocationContent(location.slug);
   app.get(pagePath, (req, res) => {
     res.render('pages/home', {
       location,
+      cityContent,
       faqs: locationFaqs,
       meta: seo.meta({
         path: pagePath,
         title: `Astrologer in ${location.city} | Alka Chaturvedi`,
         description,
         keywords: `astrologer in ${location.city}, online astrologer in ${location.city}, Vedic astrologer ${location.city}, online kundli reading`,
+        dateModified: LOCATIONS_DATE,
         crumbs: [
           { name: 'Online Consultations by City', path: '/astrologers-in-india/' },
           { name: `Astrologer in ${location.city}`, path: pagePath },
@@ -450,38 +455,60 @@ app.get('/sitemap/', (req, res) => {
 });
 
 /* ---------- SEO files ---------- */
-function sitemapUrls() {
-  return [
+// Sitemap URLs, grouped by section. Every URL carries its own accurate <lastmod> — Google uses lastmod (and ignores changefreq/priority),
+// but only trusts it when it reflects real content changes, so dates come from config/site.js, not the deploy time.
+const SITEMAP_SECTIONS = {
+  pages: () => [
     { loc: '/', priority: '1.0', changefreq: 'weekly', image: '/images/banner_new_1.png' },
     { loc: '/about/', priority: '0.8', changefreq: 'monthly', image: '/images/About-Home.jpg' },
     { loc: '/services/', priority: '0.9', changefreq: 'monthly' },
     ...services.map((s) => ({ loc: `/${s.slug}/`, priority: '0.9', changefreq: 'monthly', image: s.pageImage })),
-    { loc: '/astrologers-in-india/', priority: '0.8', changefreq: 'monthly' },
-    ...onlineLocations.map((location) => ({ loc: `/astrologer-in-${location.slug}/`, priority: '0.6', changefreq: 'monthly' })),
-    { loc: '/zodiac-signs/', priority: '0.7', changefreq: 'monthly' },
-    ...zodiac.map((z) => ({ loc: `/zodiac-signs/${z.slug}/`, priority: '0.6', changefreq: 'monthly', image: `/images/zodiac/${z.img}` })),
     { loc: '/reviews/', priority: '0.7', changefreq: 'weekly' },
     { loc: '/contact/', priority: '0.8', changefreq: 'yearly' },
     { loc: '/sitemap/', priority: '0.3', changefreq: 'monthly' },
     { loc: '/privacy-policy/', priority: '0.2', changefreq: 'yearly' },
     { loc: '/terms-and-conditions/', priority: '0.2', changefreq: 'yearly' },
-  ];
+  ],
+  locations: () => [
+    { loc: '/astrologers-in-india/', priority: '0.8', changefreq: 'monthly', lastmod: LOCATIONS_DATE },
+    ...onlineLocations.map((location) => ({ loc: `/astrologer-in-${location.slug}/`, priority: '0.7', changefreq: 'monthly', lastmod: LOCATIONS_DATE })),
+  ],
+  zodiac: () => [
+    { loc: '/zodiac-signs/', priority: '0.7', changefreq: 'monthly' },
+    ...zodiac.map((z) => ({ loc: `/zodiac-signs/${z.slug}/`, priority: '0.6', changefreq: 'monthly', image: `/images/zodiac/${z.img}` })),
+  ],
+};
+const sectionUrls = (name) => SITEMAP_SECTIONS[name]().map((u) => ({ ...u, lastmod: u.lastmod || CONTENT_DATE }));
+const sitemapUrls = () => Object.keys(SITEMAP_SECTIONS).flatMap(sectionUrls);
+const latest = (urls) => urls.map((u) => u.lastmod).sort().pop();
+
+const xmlEscape = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+
+function sendXml(res, xml, lastmod) {
+  res
+    .type('application/xml; charset=utf-8')
+    .set('Cache-Control', 'public, max-age=3600')
+    .set('Last-Modified', new Date(lastmod + 'T00:00:00Z').toUTCString())
+    .send(xml);
 }
 
+// One flat sitemap with every indexable URL (the format Search Console shows most simply).
+// Legacy WordPress/Yoast names serve the same file, so a sitemap already submitted in GSC keeps working.
 app.get(['/sitemap.xml', '/sitemap_index.xml', '/page-sitemap.xml'], (req, res) => {
+  const urls = sitemapUrls();
   const xml =
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
-    sitemapUrls()
+    urls
       .map(
         (u) =>
-          `  <url>\n    <loc>${seo.abs(u.loc)}</loc>\n    <lastmod>${CONTENT_DATE}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>` +
-          (u.image ? `\n    <image:image><image:loc>${seo.abs(u.image)}</image:loc></image:image>` : '') +
+          `  <url>\n    <loc>${xmlEscape(seo.abs(u.loc))}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>` +
+          (u.image ? `\n    <image:image><image:loc>${xmlEscape(seo.abs(u.image))}</image:loc></image:image>` : '') +
           '\n  </url>'
       )
       .join('\n') +
     '\n</urlset>\n';
-  res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(xml);
+  sendXml(res, xml, latest(urls));
 });
 
 // Search engines and AI answer engines (GEO / AEO) are explicitly welcome; only the form thank-you page is excluded.

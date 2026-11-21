@@ -55,9 +55,11 @@ const server = app.listen(0, async () => {
   const checks = [
     ['/sitemap.xml', (r) =>
       r.status === 200 &&
+      /<urlset /.test(r.body) &&
       (r.body.match(/<loc>/g) || []).length === pages.length - 1 &&
       r.body.includes(`${site.baseUrl}/astrologers-in-india/`) &&
-      onlineLocations.every((location) => r.body.includes(`${site.baseUrl}/astrologer-in-${location.slug}/`))],
+      onlineLocations.every((location) => r.body.includes(`${site.baseUrl}/astrologer-in-${location.slug}/`)) &&
+      r.body.includes(`<lastmod>${site.locationsUpdated}</lastmod>`)],
     ['/robots.txt', (r) =>
       r.status === 200 &&
       /User-agent: \*/.test(r.body) &&
@@ -87,12 +89,18 @@ const server = app.listen(0, async () => {
   ok(/"@type":"FAQPage"/.test(home.body), 'homepage includes FAQ structured data');
   ok(home.body.includes('501-502, OIA House') && home.body.includes('Chakala, Andheri East'), 'homepage includes the business address');
 
+  const cityGuides = new Map();
   for (const location of onlineLocations) {
     const r = await get(`/astrologer-in-${location.slug}/`);
     ok(r.body.includes(`Astrologer in ${location.city}`), `${location.city} page targets its city`);
     ok(r.body.includes(`there is no local office in ${location.city}`), `${location.city} page does not imply a local office`);
     ok(r.body.includes(`Online Vedic astrology consultation in ${location.city}`), `${location.city} schema identifies online service`);
     ok((r.body.match(/<summary>/g) || []).length === 12, `${location.city} page has 12 FAQs`);
+    const guide = (r.body.match(/<section class="section city-guide"[\s\S]*?<\/section>/) || [])[0] || '';
+    ok(guide && r.body.indexOf(guide) < r.body.indexOf('id="faq"'), `${location.city} city guide appears before the FAQ`);
+    const guideText = guide.replace(/<[^>]+>/g, ' ').replace(/Astrologer in [A-Za-z -]+/g, '').replace(/\s+/g, ' ');
+    ok(!cityGuides.has(guideText), `${location.city} city guide duplicates ${cityGuides.get(guideText)}`);
+    cityGuides.set(guideText, location.city);
     const faqColumns = [...r.body.matchAll(/<div class="faq__column">([\s\S]*?)<\/div>/g)];
     ok(faqColumns.length === 2, `${location.city} page has two FAQ columns`);
     faqColumns.forEach((column, index) => {
