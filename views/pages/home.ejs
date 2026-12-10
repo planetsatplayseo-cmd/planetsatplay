@@ -1,14 +1,14 @@
-<%- include('../partials/head', { preload: '/images/banner_new_1.png' }) %>
+<%- include('../partials/head', { preload: '/images/banner_new_1.webp', preloadType: 'image/webp' }) %>
 <%- include('../partials/header') %>
 <% const isLocationPage = typeof location !== 'undefined' && Boolean(location); %>
 
 <section class="hero" aria-label="Featured">
   <div class="hero__slider" id="heroSlider">
     <div class="hero__slide is-active">
-      <img src="/images/banner_new_1.png" alt="<%= isLocationPage ? `Online Vedic astrologer in ${location.city} – Planets At Play` : 'Alka Chaturvedi – astrologer in Mumbai for love, marriage and relationship guidance' %>" width="1920" height="800" fetchpriority="high">
+      <picture><source srcset="/images/banner_new_1.webp" type="image/webp"><img src="/images/banner_new_1.png" alt="<%= isLocationPage ? `Online Vedic astrologer in ${location.city} – Planets At Play` : 'Alka Chaturvedi – astrologer in Mumbai for love, marriage and relationship guidance' %>" width="1500" height="600" fetchpriority="high"></picture>
     </div>
     <div class="hero__slide">
-      <img src="/images/banner-new-21.jpg" alt="Vedic astrology consultation with Alka Chaturvedi at Planets At Play, Andheri East, Mumbai" width="1920" height="800" loading="lazy">
+      <picture><source srcset="/images/banner-new-21.webp" type="image/webp"><img src="/images/banner-new-21.jpg" alt="Vedic astrology consultation with Alka Chaturvedi at Planets At Play, Andheri East, Mumbai" width="1600" height="640" loading="lazy"></picture>
     </div>
     <button class="hero__nav hero__nav--prev" aria-label="Previous slide">‹</button>
     <button class="hero__nav hero__nav--next" aria-label="Next slide">›</button>
@@ -27,7 +27,7 @@
   <div class="container about-home__grid">
     <div class="about-home__img">
       <span class="shape" aria-hidden="true"></span>
-      <img src="/images/about-new.png" alt="Vedic astrology birth chart wheel with crystals – Planets At Play, Mumbai" width="560" height="470" loading="lazy">
+      <picture><source srcset="/images/about-new.webp" type="image/webp"><img src="/images/about-new.png" alt="Vedic astrology birth chart wheel with crystals – Planets At Play, Mumbai" width="500" height="483" loading="lazy"></picture>
     </div>
     <div class="about-home__text">
       <p class="eyebrow"><%= isLocationPage ? `Online consultations for ${location.city}` : 'Alka Chaturvedi · Planets At Play, Andheri East' %></p>
@@ -50,20 +50,20 @@
 <section class="destiny dark-grad">
   <div class="container destiny__grid">
     <div>
-      <p class="eyebrow eyebrow--light">Trusted Astrology Guidance Since Years</p>
+      <p class="eyebrow eyebrow--light">Vedic Astrology Guidance<%= isLocationPage ? '' : ' in Mumbai' %></p>
       <h2 class="title title--light">Your Destiny Is Written In The Stars</h2>
-      <p class="light">At Alka Chaturvedi, we decode the divine messages of your horoscope to guide you towards success, peace, and prosperity. Discover accurate predictions and powerful remedies for every stage of life.</p>
+      <p class="light">At Planets At Play, Alka Chaturvedi reads your horoscope using Vedic astrology to help you understand your strengths, timing and choices in career, marriage, health and finance. Each consultation ends with practical guidance and remedies you can follow.</p>
       <a href="<%= site.bookingUrl %>" target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a>
     </div>
     <div class="destiny__wheel" aria-hidden="true">
-      <img src="/images/anime_circle1.png" alt="" width="480" height="480" loading="lazy" class="spin">
+      <picture><source srcset="/images/anime_circle1.webp" type="image/webp"><img src="/images/anime_circle1.png" alt="" width="480" height="463" loading="lazy" class="spin"></picture>
     </div>
   </div>
 </section>
 
-<%- include('../partials/sections', { which: 'services' }) %>
-<%- include('../partials/sections', { which: 'trust' }) %>
-<%- include('../partials/sections', { which: 'pricing' }) %>
+<%- include('../partials/sections', { which: 'services', servicesHeading: isLocationPage ? `Astrology Services Online in ${location.city}` : 'Astrology Services in Mumbai' }) %>
+<%- include('../partials/sections', { which: 'trust', trustHeading: isLocationPage ? undefined : 'Why Clients Choose This Astrologer in Mumbai' }) %>
+<%- include('../partials/sections', { which: 'pricing', pricingHeading: isLocationPage ? undefined : 'Astrologer in Mumbai: Consultation Fees' }) %>
 <%- include('../partials/sections', { which: 'zodiac' }) %>
 
 <section class="section local-seo">
@@ -75,6 +75,18 @@
     <h2 class="title">Astrologer in Mumbai: Consult in Andheri East or Online</h2>
     <p>Planets At Play is located at <%= site.address.full %>. Alka Chaturvedi offers in-person consultations for Mumbai-area clients and online consultations for people elsewhere. Call <a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a> or <a href="/contact/">view the contact details and map</a> to plan your visit.</p>
     <p>Clients also visit from <%= site.areasServed.slice(1, -1).join(', ') %> and <%= site.areasServed[site.areasServed.length - 1] %>.</p>
+    <div class="city-facts local-seo__facts">
+      <h3>Astrologer in Mumbai – at a glance</h3>
+      <dl>
+        <dt>Astrologer</dt><dd><%= site.astrologer %>, Vedic astrologer (Jyotish)</dd>
+        <dt>Address</dt><dd><a href="<%= site.mapLink %>" target="_blank" rel="noopener"><%= site.address.full %></a></dd>
+        <dt>Phone / WhatsApp</dt><dd><a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a></dd>
+        <dt>Consultation modes</dt><dd>In person in Andheri East, phone, Google Meet or Zoom</dd>
+        <dt>Languages</dt><dd>English, Hindi, Marathi</dd>
+        <dt>Fees</dt><dd><%= plans.map(p => `${p.name} ₹${p.price.toLocaleString('en-IN')}`).join(' · ') %></dd>
+        <dt>Services</dt><dd><%- services.map(s => `<a href="/${s.slug}/">${s.name}</a>`).join(', ') %></dd>
+      </dl>
+    </div>
     <% } %>
   </div>
 </section>

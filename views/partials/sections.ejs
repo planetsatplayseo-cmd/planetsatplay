@@ -26,7 +26,7 @@
 <section class="section dark-grad trust">
   <div class="container trust__grid">
     <div>
-      <h2 class="title title--light">We Are The Most Trustworthy</h2>
+      <h2 class="title title--light"><%= typeof trustHeading !== 'undefined' && trustHeading ? trustHeading : 'Why Clients Choose Planets At Play' %></h2>
       <ul class="trust__list">
         <% trust.forEach(t => { %>
         <li>
@@ -36,7 +36,7 @@
         <% }) %>
       </ul>
     </div>
-    <div class="trust__photo"><img src="/images/About-Home.jpg" alt="Astrologer Alka Chaturvedi during an online consultation at her Andheri East office" width="420" height="560" loading="lazy"></div>
+    <div class="trust__photo"><picture><source srcset="/images/About-Home.webp" type="image/webp"><img src="/images/About-Home.jpg" alt="Astrologer Alka Chaturvedi during an online consultation at her Andheri East office" width="420" height="560" loading="lazy"></picture></div>
   </div>
   <div class="trust__arrow" aria-hidden="true"></div>
 </section>
@@ -58,7 +58,7 @@
     </article>
     <% }) %>
     <div class="pricing__intro">
-      <h2 class="title">Pricing Plan</h2>
+      <h2 class="title"><%= typeof pricingHeading !== 'undefined' && pricingHeading ? pricingHeading : 'Astrology Consultation Fees' %></h2>
       <span class="divider"></span>
       <p>Our Astrology Consultation Plans are designed to provide accurate insights and personalized guidance through expert astrological analysis.</p>
     </div>

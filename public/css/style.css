@@ -303,6 +303,9 @@ address { font-style: normal; }
 /* ---------- Misc pages ---------- */
 .local-seo { background: #fff; padding: 60px 0; text-align: center; }
 .local-seo__inner { max-width: 960px; }
+.local-seo__facts { text-align: left; margin: 28px auto 0; max-width: 760px; }
+.local-seo__facts dd a { word-break: break-word; }
+@media (max-width: 600px) { .local-seo__facts dl { grid-template-columns: 1fr; } .local-seo__facts dd { margin-bottom: 8px; } }
 .legal h2 { font-size: 22px; margin-top: 28px; }
 .notfound__code { font-size: 120px; font-weight: 900; color: var(--orange); line-height: 1; margin: 0; }
 .sitemap-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }

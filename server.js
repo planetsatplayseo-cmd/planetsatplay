@@ -140,7 +140,7 @@ app.get('/about/', (req, res) => {
   res.render('pages/about', {
     meta: seo.meta({
       path: '/about/',
-      title: 'About Alka Chaturvedi | Vedic Astrologer in Andheri East, Mumbai',
+      title: 'About Alka Chaturvedi | Vedic Astrologer in Mumbai',
       description:
         'Meet Alka Chaturvedi, Vedic astrologer at Planets At Play, Mumbai — birth chart interpretation, numerology and planetary remedies for career, marriage and life.',
       keywords: 'Alka Chaturvedi astrologer, about Planets At Play, Vedic astrologer Mumbai, numerology Mumbai',
@@ -211,7 +211,7 @@ app.get('/astrologers-in-india/', (req, res) => {
     locations,
     meta: seo.meta({
       path: '/astrologers-in-india/',
-      title: 'Online Astrology Consultations Across India | Planets At Play',
+      title: 'Online Astrology Consultations in 50 Indian Cities',
       description: 'Find online Vedic astrology consultations by phone or video in 50 Indian cities. Planets At Play is based in Andheri East, Mumbai.',
       keywords: 'online astrologer India, online astrology consultation cities, Vedic astrologer online',
       pageType: 'CollectionPage',
@@ -309,7 +309,7 @@ app.get('/zodiac-signs/', (req, res) => {
   res.render('pages/zodiac', {
     meta: seo.meta({
       path: '/zodiac-signs/',
-      title: '12 Zodiac Signs: Dates, Traits & Ruling Planets | Planets At Play',
+      title: '12 Zodiac Signs: Dates, Traits & Ruling Planets',
       description:
         'Dates, elements, ruling planets, strengths and career tendencies of all 12 zodiac signs, Aries to Pisces, explained by Vedic astrologer Alka Chaturvedi.',
       keywords: 'zodiac signs dates, rashi, sun sign traits, Vedic astrology signs, zodiac compatibility',
@@ -446,7 +446,7 @@ app.get('/terms-and-conditions/', (req, res) => {
 
 app.get('/sitemap/', (req, res) => {
   res.render('pages/html-sitemap', {
-    meta: seo.meta({ path: '/sitemap/', title: 'Sitemap | Planets At Play', description: 'Browse every page on the Planets At Play website: astrology services, zodiac sign guides, reviews, contact details and policies.', crumbs: [{ name: 'Sitemap', path: '/sitemap/' }], schema: [seo.faqPage(faqData.htmlSitemap, '/sitemap/')] }),
+    meta: seo.meta({ path: '/sitemap/', title: 'Sitemap | Planets At Play – Astrologer in Mumbai', description: 'Browse every page on the Planets At Play website: astrology services, zodiac sign guides, reviews, contact details and policies.', crumbs: [{ name: 'Sitemap', path: '/sitemap/' }], schema: [seo.faqPage(faqData.htmlSitemap, '/sitemap/')] }),
     ...content,
     locations,
     faqs: faqData.htmlSitemap,
@@ -533,7 +533,13 @@ app.get('/site.webmanifest', (req, res) => {
     display: 'standalone',
     background_color: '#F8FAFC',
     theme_color: site.themeColor,
-    icons: [{ src: site.images.favicon, sizes: '300x300', type: 'image/jpeg' }],
+    id: '/',
+    scope: '/',
+    lang: site.lang,
+    dir: 'ltr',
+    description: site.defaultDescription,
+    categories: ['lifestyle', 'personalization'],
+    icons: [{ src: site.images.favicon, sizes: '300x300', type: 'image/jpeg', purpose: 'any' }],
   });
 });
 

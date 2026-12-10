@@ -59,8 +59,8 @@ const homeFaqs = [
     a: 'A birth-chart consultation interprets your chart and can discuss areas such as career, relationships and personal decisions, based on the questions you bring.',
   },
   {
-    q: 'What details are needed for kundli matching?',
-    a: 'Kundli matching requires the date, exact time and place of birth for both partners.',
+    q: 'How much does an astrologer in Mumbai charge at Planets At Play?',
+    a: 'An online consultation by phone, Google Meet or Zoom is ₹2,500. A personal one-on-one consultation is ₹5,100. A detailed written astrology report is ₹11,000. Fees are one-time.',
   },
   {
     q: 'Can I ask about career or relationship questions?',
@@ -75,8 +75,8 @@ const homeFaqs = [
     a: 'Consultations are available in English, Hindi and Marathi.',
   },
   {
-    q: 'How do I book an astrology consultation?',
-    a: 'Call +91 98210 14802 or use the Book Consultation link on this page to enquire about an appointment.',
+    q: 'How do I book an appointment with an astrologer in Mumbai?',
+    a: 'Call or WhatsApp +91 98210 14802, or use the Book Consultation link on this page. In-person appointments are at OIA House, Cardinal Gracious Road, Chakala, Andheri East, Mumbai.',
   },
   {
     q: 'Are astrology predictions guaranteed?',

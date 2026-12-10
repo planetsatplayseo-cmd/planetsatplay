@@ -27,6 +27,7 @@
   <meta property="og:url" content="<%= meta.canonical %>">
   <meta property="og:image" content="<%= meta.image %>">
   <meta property="og:image:alt" content="<%= meta.title %>">
+  <meta name="twitter:image:alt" content="<%= meta.title %>">
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="<%= meta.title %>">
@@ -46,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap">
   <link rel="stylesheet" href="/css/style.css?v=<%= assetV %>">
-  <% if (typeof preload !== 'undefined' && preload) { %><link rel="preload" as="image" href="<%= preload %>" fetchpriority="high"><% } %>
+  <% if (typeof preload !== 'undefined' && preload) { %><link rel="preload" as="image" href="<%= preload %>"<% if (typeof preloadType !== 'undefined' && preloadType) { %> type="<%= preloadType %>"<% } %> fetchpriority="high"><% } %>
 
   <script type="application/ld+json"><%- meta.jsonld %></script>
 
