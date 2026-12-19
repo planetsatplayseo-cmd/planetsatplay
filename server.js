@@ -10,8 +10,8 @@ const rateLimit = require('express-rate-limit');
 const site = require('./config/site');
 const content = require('./data/content');
 const faqData = require('./data/faqs');
-const { locations, onlineLocations, metroLocations } = require('./data/locations');
-const metroContent = require('./data/metro-content');
+const { locations, onlineLocations, metroLocations, topLocations, otherLocations } = require('./data/locations');
+const cityDepth = { ...require('./data/metro-content'), ...require('./data/city-depth') };
 const { getLocationContent } = require('./data/location-content');
 const seo = require('./lib/seo');
 const mailer = require('./lib/mailer');
@@ -148,6 +148,7 @@ app.get('/', (req, res) => {
     }),
     ...content,
     metroLocations,
+    cityCount: locations.length,
     onlineFee: `₹${content.plans[0].price.toLocaleString('en-IN')}`,
     faqs: homeFaqs,
   });
@@ -225,11 +226,12 @@ app.get('/astrologers-in-india/', (req, res) => {
     })),
   };
   res.render('pages/location-index', {
-    locations,
+    topLocations,
+    otherLocations,
     meta: seo.meta({
       path: '/astrologers-in-india/',
-      title: 'Online Astrology Consultations in 50 Indian Cities',
-      description: 'Find online Vedic astrology consultations by phone or video in 50 Indian cities. Planets At Play is based in Andheri East, Mumbai.',
+      title: `Online Astrology Consultations in ${locations.length} Indian Cities`,
+      description: `Find online Vedic astrology consultations by phone or video in ${locations.length} Indian cities. Planets At Play is based in Andheri East, Mumbai.`,
       keywords: 'online astrologer India, online astrology consultation cities, Vedic astrologer online',
       pageType: 'CollectionPage',
       crumbs: [{ name: 'Online Consultations by City', path: '/astrologers-in-india/' }],
@@ -243,7 +245,7 @@ app.get('/astrologers-in-india/', (req, res) => {
 
 onlineLocations.forEach((location) => {
   const pagePath = `/astrologer-in-${location.slug}/`;
-  const metro = metroContent[location.slug];
+  const metro = cityDepth[location.slug];
   const description = metro ? metro.description :
     `Online Vedic astrology consultations in ${location.city} with Alka Chaturvedi. Kundli, marriage, career and muhurat guidance by phone or video.`;
   const commonFaqs = [
@@ -296,8 +298,12 @@ onlineLocations.forEach((location) => {
       a: `In-person appointments are available only at the Planets At Play office in Andheri East, Mumbai. Consultations for ${location.city} are available remotely by phone or video.`,
     },
   ];
-  // Metro pages: six city-specific questions plus the six common ones that matter most (who, office, how, details, booking, guarantees).
-  const locationFaqs = metro ? [...metro.faqs, ...[0, 1, 3, 4, 9, 10].map((i) => commonFaqs[i])] : commonFaqs;
+  // In-depth pages: the city's own questions first, then the most useful common ones, always 12 in total.
+  const locationFaqs = metro
+    ? [...metro.faqs, ...[0, 1, 3, 4, 9, 10, 8, 6].slice(0, 12 - metro.faqs.length).map((i) => commonFaqs[i])]
+    : commonFaqs;
+  const fullTitle = `Astrologer in ${location.city} – Online Phone & Video Consultation`;
+  const title = fullTitle.length <= 60 ? fullTitle : fullTitle.replace('Online ', '');
   const cityContent = getLocationContent(location.slug);
   app.get(pagePath, (req, res) => {
     res.render('pages/home', {
@@ -307,7 +313,7 @@ onlineLocations.forEach((location) => {
       faqs: locationFaqs,
       meta: seo.meta({
         path: pagePath,
-        title: `Astrologer in ${location.city} – Online Phone & Video Consultation`,
+        title,
         description,
         keywords: `astrologer in ${location.city}, online astrologer in ${location.city}, Vedic astrologer ${location.city}, online kundli reading`,
         dateModified: LOCATIONS_DATE,

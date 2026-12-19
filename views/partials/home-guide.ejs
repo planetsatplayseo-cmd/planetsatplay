@@ -74,7 +74,7 @@
     <nav class="city-nearby" aria-label="Online astrology consultations by city">
       <ul>
         <% metroLocations.forEach((l) => { %><li><a href="/astrologer-in-<%= l.slug %>/">Astrologer in <%= l.city %></a></li><% }) %>
-        <li><a href="/astrologers-in-india/">All 50 cities</a></li>
+        <li><a href="/astrologers-in-india/">All <%= cityCount %> cities</a></li>
       </ul>
     </nav>
   </div>

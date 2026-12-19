@@ -381,6 +381,7 @@ body.menu-open .whatsapp-float, body.menu-open .call-float, body.menu-open .to-t
 .city-nearby ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; margin: 0; list-style: none; }
 .city-nearby a { display: inline-block; padding: 6px 14px; border: 1px solid var(--orange-soft); border-radius: 999px; background: #fff; font-size: 14px; }
 .city-nearby a:hover { background: var(--orange-dark); color: #fff; }
+.city-nearby + .city-nearby { margin-top: 32px; }
 @media (max-width: 960px) { .city-guide__grid, .city-guide__row { grid-template-columns: 1fr; } }
 
 @media (max-width: 1100px) {

@@ -6,6 +6,7 @@ const cities = [
   'Srinagar', 'Aurangabad', 'Dhanbad', 'Amritsar', 'Navi Mumbai', 'Prayagraj', 'Ranchi',
   'Howrah', 'Coimbatore', 'Jabalpur', 'Gwalior', 'Vijayawada', 'Jodhpur', 'Madurai', 'Raipur',
   'Kota', 'Chandigarh', 'Guwahati', 'Solapur', 'Hubli-Dharwad',
+  'Gurugram', 'Noida', 'Kochi', 'Goa', 'Mysuru',
 ];
 
 const locations = cities.map((city) => ({
@@ -19,4 +20,9 @@ const onlineLocations = locations.filter((location) => location.slug !== 'mumbai
 const METRO_SLUGS = ['delhi', 'pune', 'jaipur', 'bengaluru', 'hyderabad', 'chennai', 'kolkata', 'ahmedabad'];
 const metroLocations = METRO_SLUGS.map((slug) => locations.find((l) => l.slug === slug));
 
-module.exports = { locations, onlineLocations, metroLocations };
+// The 40 top cities with in-depth pages: the metros first, then the cities in city-depth.js.
+const topSlugs = [...METRO_SLUGS, ...Object.keys(require('./city-depth'))];
+const topLocations = topSlugs.map((slug) => locations.find((l) => l.slug === slug));
+const otherLocations = onlineLocations.filter((l) => !topSlugs.includes(l.slug));
+
+module.exports = { locations, onlineLocations, metroLocations, topLocations, otherLocations };

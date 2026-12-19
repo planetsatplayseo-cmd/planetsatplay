@@ -10,6 +10,7 @@ const content = {
   ...require('./part2'),
   ...require('./part3'),
   ...require('./part4'),
+  ...require('./part5'),
 };
 
 // Fail fast at boot if a city is added to data/locations.js without its own content.
@@ -18,12 +19,23 @@ if (missing.length) throw new Error(`Missing location content for: ${missing.joi
 
 const SERVICE_KEYS = { b: 'birth-chart-reading', f: 'forecast', m: 'matching-of-horoscope', u: 'muhurat' };
 
+// Cities people really do travel between, which state/region order alone would miss.
+const CLUSTERS = [
+  ['delhi', 'gurugram', 'noida', 'ghaziabad', 'faridabad'],
+  ['bengaluru', 'mysuru', 'kochi', 'coimbatore', 'chennai'],
+  ['goa', 'pune', 'hubli-dharwad'],
+];
+
 function nearbyFor(slug, max = 6) {
   const me = content[slug];
-  const others = onlineLocations.filter((l) => l.slug !== slug);
+  // Start from the city after this one and wrap round, so every city page is linked from several others.
+  const at = onlineLocations.findIndex((l) => l.slug === slug);
+  const others = [...onlineLocations.slice(at + 1), ...onlineLocations.slice(0, at)];
+  const cluster = CLUSTERS.find((c) => c.includes(slug)) || [];
+  const close = others.filter((l) => cluster.includes(l.slug));
   const sameState = others.filter((l) => content[l.slug].state === me.state);
   const sameRegion = others.filter((l) => content[l.slug].state !== me.state && content[l.slug].region === me.region);
-  return [...sameState, ...sameRegion].slice(0, max);
+  return [...new Set([...close, ...sameState, ...sameRegion])].slice(0, max);
 }
 
 function getLocationContent(slug) {

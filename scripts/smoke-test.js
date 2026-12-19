@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const app = require('../server');
 const { services, zodiac } = require('../data/content');
-const { onlineLocations } = require('../data/locations');
+const { onlineLocations, topLocations } = require('../data/locations');
 const site = require('../config/site');
 
 const pages = [
@@ -94,6 +94,7 @@ const server = app.listen(0, async () => {
   ok(/"@type":"FAQPage"/.test(home.body), 'homepage includes FAQ structured data');
   ok(home.body.includes('501-502, OIA House') && home.body.includes('Chakala, Andheri East'), 'homepage includes the business address');
 
+  ok(topLocations.length === 40 && topLocations.every(Boolean), '40 top cities have in-depth content');
   const cityGuides = new Map();
   for (const location of onlineLocations) {
     const r = await get(`/astrologer-in-${location.slug}/`);
@@ -101,6 +102,7 @@ const server = app.listen(0, async () => {
     ok(r.body.includes(`there is no local office in ${location.city}`), `${location.city} page does not imply a local office`);
     ok(r.body.includes(`Online Vedic astrology consultation in ${location.city}`), `${location.city} schema identifies online service`);
     ok((r.body.match(/<summary>/g) || []).length === 12, `${location.city} page has 12 FAQs`);
+    if (topLocations.includes(location)) ok(r.body.includes('city-guide__long'), `${location.city} page shows its in-depth sections`);
     const guide = (r.body.match(/<section class="section city-guide"[\s\S]*?<\/section>/) || [])[0] || '';
     ok(guide && r.body.indexOf(guide) < r.body.indexOf('id="faq"'), `${location.city} city guide appears before the FAQ`);
     const guideText = guide.replace(/<[^>]+>/g, ' ').replace(/Astrologer in [A-Za-z -]+/g, '').replace(/\s+/g, ' ');

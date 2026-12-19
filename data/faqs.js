@@ -115,7 +115,7 @@ const locationIndex = [
   { q: 'Can I consult Alka Chaturvedi online from any city in India?', a: 'Yes. Consultations are available by telephone, Google Meet or Zoom from any city in India or abroad.' },
   { q: 'Does Planets At Play have offices in other cities?', a: `No. The only office is at ${site.address.full}. Consultations for other cities are online.` },
   { q: 'Is an online astrology consultation as detailed as an in-person one?', a: 'Yes. The reading is based on your birth chart, which is the same whether you consult online or in person.' },
-  { q: 'Which cities are listed on this page?', a: 'This page lists 50 Indian cities, from Mumbai, Delhi and Bengaluru to Chandigarh, Guwahati and Hubli-Dharwad. Each city page explains how to book an online consultation.' },
+  { q: 'Which cities are listed on this page?', a: 'This page lists 55 Indian cities, from Mumbai, Delhi and Bengaluru to Chandigarh, Guwahati and Hubli-Dharwad. Each city page explains how to book an online consultation.' },
   { q: 'What do I need for an online consultation?', a: 'Your date, exact time and place of birth, a phone or a device for Google Meet or Zoom, and the questions you want to discuss.' },
   { q: 'How much does an online astrology consultation cost?', a: `The Online Consultation Plan is ${ONLINE} as a one-time fee.` },
   { q: 'Can I book kundli matching online from another city?', a: 'Yes. Share both partners’ birth details and the matching consultation can be held by phone or video.' },
@@ -219,10 +219,10 @@ const terms = [
 
 /* ------------------------------------------------------------------ HTML sitemap */
 const htmlSitemap = [
-  { q: 'What pages are on the Planets At Play website?', a: 'The site has a homepage, About, Services, four service pages, twelve zodiac sign guides, online consultation pages for 49 cities, Reviews, Contact and policy pages — all listed on this sitemap.' },
+  { q: 'What pages are on the Planets At Play website?', a: 'The site has a homepage, About, Services, four service pages, twelve zodiac sign guides, online consultation pages for 54 cities, Reviews, Contact and policy pages — all listed on this sitemap.' },
   { q: 'Where can I find the astrology services?', a: 'Open Services, or go directly to Birth Chart Reading, Forecast, Matching of Horoscope or Muhurat from the Services column of this sitemap.' },
   { q: 'Where can I read about my zodiac sign?', a: 'Use the Zodiac Signs column to open the guide for your sign, or the All Zodiac Signs page for an overview.' },
-  { q: 'Is there a page for my city?', a: 'Yes, for 50 Indian cities. Use the Astrologer by City column; Mumbai links to the homepage because the office is in Andheri East.' },
+  { q: 'Is there a page for my city?', a: 'Yes, for 55 Indian cities. Use the Astrologer by City column; Mumbai links to the homepage because the office is in Andheri East.' },
   { q: 'Where can I find the office address and map?', a: `On the Contact Us page. The office is at ${site.address.full}.` },
   { q: 'Where can I see the consultation prices?', a: 'Consultation plans and prices are shown on the homepage and the Services page.' },
   { q: 'Where can I read client reviews?', a: 'Open the Reviews page from the Main Pages column.' },
