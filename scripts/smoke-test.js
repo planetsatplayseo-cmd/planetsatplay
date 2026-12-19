@@ -96,6 +96,8 @@ const server = app.listen(0, async () => {
   ok(home.body.includes('501-502, OIA House') && home.body.includes('Chakala, Andheri East'), 'homepage includes the business address');
 
   ok(topLocations.length === 40 && topLocations.every(Boolean), '40 top cities have in-depth content');
+  // public/js/main.js recognises contact links by these prefixes; if a link format changes, click tracking must change too.
+  ok(site.phoneHref.startsWith('tel:') && site.whatsapp.startsWith('https://wa.me/') && site.bookingUrl.startsWith('https://forms.gle/'), 'contact links match the click tracking');
   const cityGuides = new Map();
   for (const location of onlineLocations) {
     const r = await get(`/astrologer-in-${location.slug}/`);

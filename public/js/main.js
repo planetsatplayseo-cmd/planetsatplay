@@ -84,6 +84,31 @@
     targets.forEach(function (t) { t.classList.add('reveal'); io.observe(t); });
   }
 
+  /* Google Analytics: phone, WhatsApp and booking clicks, with the city page and where on the page the link sits */
+  function contactEvent(href) {
+    if (/^tel:/.test(href)) return 'phone_click';
+    if (/^https:\/\/wa\.me\//.test(href)) return 'whatsapp_click';
+    if (/^https:\/\/forms\.gle\//.test(href)) return 'booking_click';
+    return '';
+  }
+  function placement(a) {
+    if (a.matches('.whatsapp-float, .call-float')) return 'floating button';
+    if (a.closest('footer')) return 'footer';
+    if (a.closest('.ticker')) return 'ticker';
+    if (a.closest('.plan')) return 'pricing';
+    return a.closest('main') ? 'page content' : 'header';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    var name = a && contactEvent(a.getAttribute('href'));
+    if (!name || typeof window.gtag !== 'function') return;
+    var city = location.pathname.match(/^\/astrologer-in-([a-z-]+)\/$/);
+    window.gtag('event', name, {
+      page_city: city ? city[1] : location.pathname === '/' ? 'mumbai' : 'none',
+      link_placement: placement(a)
+    });
+  });
+
   /* Count-up stats */
   $$('[data-count]').forEach(function (el) {
     var end = +el.dataset.count, start = null;
