@@ -47,50 +47,6 @@
   </div>
 </section>
 
-<section class="destiny dark-grad">
-  <div class="container destiny__grid">
-    <div>
-      <p class="eyebrow eyebrow--light">Vedic Astrology Guidance<%= isLocationPage ? '' : ' in Mumbai' %></p>
-      <h2 class="title title--light">Your Destiny Is Written In The Stars</h2>
-      <p class="light">At Planets At Play, Alka Chaturvedi reads your horoscope using Vedic astrology to help you understand your strengths, timing and choices in career, marriage, health and finance. Each consultation ends with practical guidance and remedies you can follow.</p>
-      <a href="<%= site.bookingUrl %>" target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a>
-    </div>
-    <div class="destiny__wheel" aria-hidden="true">
-      <picture><source srcset="/images/anime_circle1.webp" type="image/webp"><img src="/images/anime_circle1.png" alt="" width="480" height="463" loading="lazy" class="spin"></picture>
-    </div>
-  </div>
-</section>
-
-<%- include('../partials/sections', { which: 'services', servicesHeading: isLocationPage ? `Astrology Services Online in ${location.city}` : 'Astrology Services in Mumbai' }) %>
-<%- include('../partials/sections', { which: 'trust', trustHeading: isLocationPage ? undefined : 'Why Clients Choose This Astrologer in Mumbai' }) %>
-<%- include('../partials/sections', { which: 'pricing', pricingHeading: isLocationPage ? undefined : 'Astrologer in Mumbai: Consultation Fees' }) %>
-<%- include('../partials/sections', { which: 'zodiac' }) %>
-
-<section class="section local-seo">
-  <div class="container local-seo__inner">
-    <% if (isLocationPage) { %>
-    <h2 class="title">Online Astrologer in <%= location.city %></h2>
-    <p>People in <%= location.city %> can consult Alka Chaturvedi by phone or video. In-person appointments are available only at Planets At Play, <%= site.address.full %>. Call <a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a> or <a href="<%= site.bookingUrl %>" target="_blank" rel="noopener">book an online consultation</a>.</p>
-    <% } else { %>
-    <h2 class="title">Astrologer in Mumbai: Consult in Andheri East or Online</h2>
-    <p>Planets At Play is located at <%= site.address.full %>. Alka Chaturvedi offers in-person consultations for Mumbai-area clients and online consultations for people elsewhere. Call <a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a> or <a href="/contact/">view the contact details and map</a> to plan your visit.</p>
-    <p>Clients also visit from <%= site.areasServed.slice(1, -1).join(', ') %> and <%= site.areasServed[site.areasServed.length - 1] %>.</p>
-    <div class="city-facts local-seo__facts">
-      <h3>Astrologer in Mumbai – at a glance</h3>
-      <dl>
-        <dt>Astrologer</dt><dd><%= site.astrologer %>, Vedic astrologer (Jyotish)</dd>
-        <dt>Address</dt><dd><a href="<%= site.mapLink %>" target="_blank" rel="noopener"><%= site.address.full %></a></dd>
-        <dt>Phone / WhatsApp</dt><dd><a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a></dd>
-        <dt>Consultation modes</dt><dd>In person in Andheri East, phone, Google Meet or Zoom</dd>
-        <dt>Languages</dt><dd>English, Hindi, Marathi</dd>
-        <dt>Fees</dt><dd><%= plans.map(p => `${p.name} ₹${p.price.toLocaleString('en-IN')}`).join(' · ') %></dd>
-        <dt>Services</dt><dd><%- services.map(s => `<a href="/${s.slug}/">${s.name}</a>`).join(', ') %></dd>
-      </dl>
-    </div>
-    <% } %>
-  </div>
-</section>
-
 <% if (isLocationPage && typeof cityContent !== 'undefined' && cityContent) { %>
 <section class="section city-guide" aria-labelledby="city-guide-heading">
   <div class="container">
@@ -111,6 +67,16 @@
       </article>
       <% }) %>
     </div>
+
+    <% if (metro) { %>
+    <div class="city-guide__long">
+      <% metro.guide.forEach((g) => { %>
+      <h3><%= g.title %></h3>
+      <p><%= g.text %></p>
+      <% }) %>
+      <p class="btn-row"><a class="btn btn--primary" href="<%= site.whatsapp %>" target="_blank" rel="noopener">WhatsApp to Book</a> <a class="btn btn--outline" href="<%= site.phoneHref %>">Call <%= site.phoneDisplay %></a></p>
+    </div>
+    <% } %>
 
     <div class="city-guide__row">
       <aside class="city-tip">
@@ -141,6 +107,54 @@
   </div>
 </section>
 <% } %>
+
+<% if (!isLocationPage) { %>
+<%- include('../partials/home-guide') %>
+<section class="destiny dark-grad">
+  <div class="container destiny__grid">
+    <div>
+      <p class="eyebrow eyebrow--light">Vedic Astrology Guidance<%= isLocationPage ? '' : ' in Mumbai' %></p>
+      <h2 class="title title--light">Your Destiny Is Written In The Stars</h2>
+      <p class="light">At Planets At Play, Alka Chaturvedi reads your horoscope using Vedic astrology to help you understand your strengths, timing and choices in career, marriage, health and finance. Each consultation ends with practical guidance and remedies you can follow.</p>
+      <a href="<%= site.bookingUrl %>" target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a>
+    </div>
+    <div class="destiny__wheel" aria-hidden="true">
+      <picture><source srcset="/images/anime_circle1.webp" type="image/webp"><img src="/images/anime_circle1.png" alt="" width="480" height="463" loading="lazy" class="spin"></picture>
+    </div>
+  </div>
+</section>
+
+<% } %>
+
+<%- include('../partials/sections', { which: 'services', servicesHeading: isLocationPage ? `Astrology Services Online in ${location.city}` : 'Astrology Services in Mumbai' }) %>
+<% if (!isLocationPage) { %><%- include('../partials/sections', { which: 'trust', trustHeading: 'Why Clients Choose This Astrologer in Mumbai' }) %><% } %>
+<%- include('../partials/sections', { which: 'pricing', pricingHeading: isLocationPage ? undefined : 'Astrologer in Mumbai: Consultation Fees' }) %>
+<% if (!isLocationPage) { %><%- include('../partials/sections', { which: 'zodiac' }) %><% } %>
+
+<section class="section local-seo">
+  <div class="container local-seo__inner">
+    <% if (isLocationPage) { %>
+    <h2 class="title">Online Astrologer in <%= location.city %></h2>
+    <p>People in <%= location.city %> can consult Alka Chaturvedi by phone or video. In-person appointments are available only at Planets At Play, <%= site.address.full %>. Call <a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a> or <a href="<%= site.bookingUrl %>" target="_blank" rel="noopener">book an online consultation</a>.</p>
+    <% } else { %>
+    <h2 class="title">Astrologer in Mumbai: Consult in Andheri East or Online</h2>
+    <p>Planets At Play is located at <%= site.address.full %>. Alka Chaturvedi offers in-person consultations for Mumbai-area clients and online consultations for people elsewhere. Call <a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a> or <a href="/contact/">view the contact details and map</a> to plan your visit.</p>
+    <p>Clients also visit from <%= site.areasServed.slice(1, -1).join(', ') %> and <%= site.areasServed[site.areasServed.length - 1] %>.</p>
+    <div class="city-facts local-seo__facts">
+      <h3>Astrologer in Mumbai – at a glance</h3>
+      <dl>
+        <dt>Astrologer</dt><dd><%= site.astrologer %>, Vedic astrologer (Jyotish)</dd>
+        <dt>Address</dt><dd><a href="<%= site.mapLink %>" target="_blank" rel="noopener"><%= site.address.full %></a></dd>
+        <dt>Phone / WhatsApp</dt><dd><a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a></dd>
+        <dt>Consultation modes</dt><dd>In person in Andheri East, phone, Google Meet or Zoom</dd>
+        <dt>Languages</dt><dd>English, Hindi, Marathi</dd>
+        <dt>Fees</dt><dd><%= plans.map(p => `${p.name} ₹${p.price.toLocaleString('en-IN')}`).join(' · ') %></dd>
+        <dt>Services</dt><dd><%- services.map(s => `<a href="/${s.slug}/">${s.name}</a>`).join(', ') %></dd>
+      </dl>
+    </div>
+    <% } %>
+  </div>
+</section>
 
 <%- include('../partials/sections', { which: 'faq' }) %>
 <%- include('../partials/sections', { which: 'cta' }) %>

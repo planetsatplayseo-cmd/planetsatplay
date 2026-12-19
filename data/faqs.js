@@ -20,7 +20,7 @@ const WRITTEN = price('Written Astrology Package');
 
 /* ------------------------------------------------------------------ About */
 const about = [
-  { q: 'Who is Alka Chaturvedi?', a: `Alka Chaturvedi is a Vedic astrologer and the consultant behind Planets At Play in Chakala, Andheri East, Mumbai. She studied Vedic astrology, numerology, birth-chart interpretation and planetary remedies, and offers consultations in person and online.` },
+  { q: 'Who is Alka Chaturvedi?', a: `Alka Chaturvedi is a Vedic astrologer and chartered accountant, and the consultant behind Planets At Play in Chakala, Andheri East, Mumbai. Born and raised in Delhi, she studied Vedic astrology, numerology, birth-chart interpretation and planetary remedies, and offers consultations in person and online.` },
   { q: 'What is Planets At Play?', a: `Planets At Play is Alka Chaturvedi’s astrology practice, based at ${site.address.full}. It offers birth-chart readings, horoscope forecasts, kundli matching and muhurat guidance.` },
   { q: 'What kind of astrology does Alka Chaturvedi practise?', a: 'She practises Vedic astrology (Jyotish), which reads the sidereal positions of the planets, the twelve houses, your Moon sign and nakshatra, and your running planetary periods (dashas).' },
   { q: 'What services does Planets At Play offer besides astrology readings?', a: 'Alongside chart readings, Planets At Play offers Vastu Shastra consultation, Manglik Dosha analysis, birth journals, tarot reading, palm reading and crystal ball sessions.' },

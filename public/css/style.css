@@ -218,6 +218,7 @@ address { font-style: normal; }
 /* ---------- Service detail ---------- */
 .svc-intro, .sign { display: grid; grid-template-columns: 1fr 340px; gap: 60px; align-items: start; }
 .svc-intro p, .narrow p { text-align: justify; }
+.narrow .section-head p { text-align: center; }
 .svc-side { position: sticky; top: 110px; display: grid; gap: 20px; }
 .svc-side > picture > img { border-radius: 14px; box-shadow: var(--shadow); }
 .svc-side__box { background: #fff; border-radius: 14px; padding: 26px; box-shadow: var(--shadow); border-top: 4px solid var(--orange); }
@@ -346,13 +347,26 @@ body.menu-open .whatsapp-float, body.menu-open .call-float, body.menu-open .to-t
 .reveal.is-in { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
+/* ---------- Long-form guide sections ---------- */
+.guide { background: #fff; }
+.guide--tint { background: var(--peach); color: var(--ink); }
+.guide .section-head { margin-bottom: 28px; }
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 34px; }
+.steps li { counter-increment: step; position: relative; padding-left: 58px; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--orange-dark); color: #fff; font-weight: 700; }
+.steps h3 { font-size: 18px; margin-bottom: 4px; }
+.steps p { margin: 0; }
+.city-guide__long { max-width: 900px; margin: 0 auto 36px; }
+.city-guide__long h3 { font-size: 20px; margin: 22px 0 6px; }
+@media (max-width: 700px) { .steps { grid-template-columns: 1fr; } }
+
 /* ---------- Location page city guide ---------- */
 .city-guide { background: var(--bg); padding: 70px 0; }
 .city-guide__head { max-width: 900px; margin: 0 auto 36px; text-align: center; }
 .city-guide__sub { text-align: center; font-size: 22px; margin-bottom: 22px; }
 .city-guide__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 30px; }
 .city-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; border-top: 3px solid var(--orange-2); }
-.city-card h4 { font-size: 17px; margin-bottom: 8px; }
+.city-card h3, .city-card h4 { font-size: 17px; margin-bottom: 8px; }
 .city-card p { margin: 0 0 10px; }
 .city-card a { font-weight: 600; font-size: 14px; }
 .city-guide__row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; margin-bottom: 30px; }

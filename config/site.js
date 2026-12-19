@@ -22,7 +22,7 @@ const site = {
   // Update it whenever you change page copy.
   contentUpdated: '2026-12-19',
   // Date the online location pages (/astrologer-in-<city>/) were last changed. Used for their <lastmod>.
-  locationsUpdated: '2026-11-21',
+  locationsUpdated: '2026-12-19',
   locale: 'en_IN',
   lang: 'en-IN',
   themeColor: '#DB7117',

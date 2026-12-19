@@ -1,0 +1,75 @@
+<%# In-depth content for the Mumbai home page only (E-E-A-T, "astrologer in Mumbai" topics, online consultations). %>
+<section class="section guide" id="alka-chaturvedi">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">Meet your astrologer</p>
+      <h2 class="title">Alka Chaturvedi, Vedic Astrologer and Chartered Accountant</h2>
+    </div>
+    <p>Alka Chaturvedi came to astrology from an unusual direction. Born and raised in Delhi, she qualified as a chartered accountant, managed investments and worked with numbers long before she began reading charts for other people. Astrology started as an interest, became years of study in Vedic astrology, numerology, birth-chart interpretation and planetary remedies, and is now her practice at Planets At Play in Andheri East, Mumbai.</p>
+    <p>That background shows in how she works. She checks the birth details before she interprets anything, explains which part of the chart an answer comes from, and tells you when a chart does not give a clear answer. You speak to Alka Chaturvedi herself in every consultation, not to a call centre or a rotating panel.</p>
+    <p><a href="/about/">Read more about Alka Chaturvedi</a> or <a href="/reviews/">see the client reviews page</a>.</p>
+  </div>
+</section>
+
+<section class="section city-guide" aria-labelledby="topics-heading">
+  <div class="container">
+    <div class="city-guide__head">
+      <p class="eyebrow">What people ask about</p>
+      <h2 class="title" id="topics-heading">What Can an Astrologer in Mumbai Help You With?</h2>
+      <p>Most people arrive with one pressing question. These are the ones that come up often, and what a consultation looks at for each.</p>
+    </div>
+    <div class="city-guide__grid">
+      <% homeTopics.forEach((t) => { %>
+      <article class="city-card">
+        <h3><%= t.title %></h3>
+        <p><%= t.text %></p>
+        <a href="<%= t.href %>"><%= t.link %> →</a>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section guide">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2 class="title">Your Astrology Consultation, Step by Step</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Tell us your question</h3><p>Call or WhatsApp <a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a>. Say what you want to discuss and whether you prefer Andheri East, phone or video.</p></li>
+      <li><h3>Share your birth details</h3><p>Date, exact time and place of birth. If the time is uncertain, say so. It affects which parts of the chart can be relied on.</p></li>
+      <li><h3>Your chart is read</h3><p>The reading covers your ascendant, Moon sign and nakshatra, the houses linked to your question, the running dasha and current transits.</p></li>
+      <li><h3>You get a clear answer and next steps</h3><p>You can ask questions throughout. Remedies such as a mantra, charity or a gemstone are suggested only where the chart supports them.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section guide guide--tint">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">Before you book anyone</p>
+      <h2 class="title">How to Choose the Best Astrologer in Mumbai</h2>
+    </div>
+    <p>There is no official ranking of astrologers, and many “top 10” lists are paid for. Use these checks instead, with us or with anyone else.</p>
+    <ul class="check-list">
+      <% homeChecks.forEach((c) => { %><li><svg class="ico"><use href="#i-check"/></svg><span><strong><%= c.title %></strong> <%= c.text %></span></li><% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="section city-guide" aria-labelledby="online-heading">
+  <div class="container">
+    <div class="city-guide__head">
+      <p class="eyebrow">Phone and video consultations</p>
+      <h2 class="title" id="online-heading">Online Vedic Astrology Consultation Across India</h2>
+      <p>You do not need to be in Mumbai. Alka Chaturvedi consults people all over India by phone, Google Meet or Zoom for <%= onlineFee %>. Your chart is calculated from your place of birth, so a session from Delhi or Pune covers exactly what it would cover in the Andheri East office.</p>
+    </div>
+    <nav class="city-nearby" aria-label="Online astrology consultations by city">
+      <ul>
+        <% metroLocations.forEach((l) => { %><li><a href="/astrologer-in-<%= l.slug %>/">Astrologer in <%= l.city %></a></li><% }) %>
+        <li><a href="/astrologers-in-india/">All 50 cities</a></li>
+      </ul>
+    </nav>
+  </div>
+</section>

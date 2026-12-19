@@ -23,6 +23,7 @@
         <li><a href="/about/">About Us</a></li>
         <li><a href="/zodiac-signs/">Zodiac Signs</a></li>
         <li><a href="/astrologers-in-india/">Online Consultations by City</a></li>
+        <% footerMetros.slice(0, 3).forEach((l) => { %><li><a href="/astrologer-in-<%= l.slug %>/">Astrologer in <%= l.city %></a></li><% }) %>
         <li><a href="/reviews/">Reviews</a></li>
         <li><a href="/contact/">Contact Us</a></li>
         <li><a href="/sitemap/">Sitemap</a></li>

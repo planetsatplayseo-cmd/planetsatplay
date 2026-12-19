@@ -63,8 +63,8 @@ const homeFaqs = [
     a: 'An online consultation by phone, Google Meet or Zoom is ₹2,500. A personal one-on-one consultation is ₹5,100. A detailed written astrology report is ₹11,000. Fees are one-time.',
   },
   {
-    q: 'Can I ask about career or relationship questions?',
-    a: 'Yes. Consultations can cover questions about career, business, relationships, marriage and other areas addressed by the services offered.',
+    q: 'Who is the best astrologer in Mumbai?',
+    a: 'There is no official ranking, so compare astrologers on who actually reads your chart, clear fees, real reviews and honest limits. Alka Chaturvedi is a Vedic astrologer and chartered accountant in Andheri East who reads every chart personally.',
   },
   {
     q: 'Can I consult from outside Mumbai?',
@@ -82,6 +82,26 @@ const homeFaqs = [
     q: 'Are astrology predictions guaranteed?',
     a: 'No prediction can be guaranteed. Astrology consultations are offered as guidance for reflection and decision-making, not as a promise of specific outcomes.',
   },
+];
+
+// "What can an astrologer in Mumbai help you with?" cards on the home page
+const homeTopics = [
+  { title: 'Marriage and kundli matching', text: 'Guna Milan is the first step. Both full charts are then compared, including Mangal Dosha, the seventh house and the dashas that run after the wedding.', href: '/matching-of-horoscope/', link: 'Kundli matching' },
+  { title: 'Career and job changes', text: 'A resignation, a promotion that has stalled, an offer in another city. The tenth house and your current dasha help you judge the timing.', href: '/forecast/', link: 'Career forecast' },
+  { title: 'Business and partnerships', text: 'Starting up, expanding or taking on a partner. Alka Chaturvedi is also a chartered accountant, so you can talk business in plain terms.', href: '/birth-chart-reading/', link: 'Birth chart reading' },
+  { title: 'Moving into a new home', text: 'In Mumbai, possession dates rarely wait. Shortlist a griha pravesh or registration muhurat that fits both the panchang and your builder.', href: '/muhurat/', link: 'Muhurat guidance' },
+  { title: 'Relationships and family', text: 'Delays in marriage, differences at home, worries about a child’s direction. A reading looks at the pattern and at when it is likely to ease.', href: '/birth-chart-reading/', link: 'Understand your chart' },
+  { title: 'The year ahead', text: 'An annual forecast follows your dasha and the main transits, so you can plan the stronger months and go carefully in the others.', href: '/forecast/', link: 'Yearly forecast' },
+];
+
+// "How to choose the best astrologer in Mumbai" checklist on the home page
+const homeChecks = [
+  { title: 'You know who will read your chart.', text: 'Look for a named person with a real background, not only a brand or an app.' },
+  { title: 'They ask for your exact birth time.', text: 'A personal reading without it is guesswork.' },
+  { title: 'Fees are clear before you pay.', text: 'Ours are published on this page: ₹2,500, ₹5,100 and ₹11,000.' },
+  { title: 'They do not frighten you.', text: 'Walk away from anyone who predicts disaster and then sells an expensive puja to prevent it.' },
+  { title: 'They do not guarantee results.', text: 'Astrology is guidance. It does not replace a doctor, a lawyer or a financial adviser.' },
+  { title: 'You can check the address.', text: 'Planets At Play is at OIA House, Cardinal Gracious Road, Chakala, Andheri East.' },
 ];
 
 const services = [
@@ -334,4 +354,4 @@ const contactServices = [
   'Muhurat and auspicious-date guidance',
 ];
 
-module.exports = { faqs, homeFaqs, services, aboutServices, trust, plans, zodiac, contactServices };
+module.exports = { faqs, homeFaqs, homeTopics, homeChecks, services, aboutServices, trust, plans, zodiac, contactServices };

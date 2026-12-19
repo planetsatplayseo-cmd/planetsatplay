@@ -10,7 +10,8 @@ const rateLimit = require('express-rate-limit');
 const site = require('./config/site');
 const content = require('./data/content');
 const faqData = require('./data/faqs');
-const { locations, onlineLocations } = require('./data/locations');
+const { locations, onlineLocations, metroLocations } = require('./data/locations');
+const metroContent = require('./data/metro-content');
 const { getLocationContent } = require('./data/location-content');
 const seo = require('./lib/seo');
 const mailer = require('./lib/mailer');
@@ -108,6 +109,7 @@ app.use((req, res, next) => {
   res.locals.year = new Date().getFullYear();
   res.locals.assetV = cssVersion;
   res.locals.webp = webp;
+  res.locals.footerMetros = metroLocations;
   next();
 });
 
@@ -145,6 +147,8 @@ app.get('/', (req, res) => {
       schema: [seo.servicesList(), seo.faqPage(homeFaqs, '/')],
     }),
     ...content,
+    metroLocations,
+    onlineFee: `₹${content.plans[0].price.toLocaleString('en-IN')}`,
     faqs: homeFaqs,
   });
 });
@@ -239,9 +243,10 @@ app.get('/astrologers-in-india/', (req, res) => {
 
 onlineLocations.forEach((location) => {
   const pagePath = `/astrologer-in-${location.slug}/`;
-  const description =
+  const metro = metroContent[location.slug];
+  const description = metro ? metro.description :
     `Online Vedic astrology consultations in ${location.city} with Alka Chaturvedi. Kundli, marriage, career and muhurat guidance by phone or video.`;
-  const locationFaqs = [
+  const commonFaqs = [
     {
       q: `Who is the astrologer available online in ${location.city}?`,
       a: `Alka Chaturvedi offers Vedic astrology consultations online for people in ${location.city}.`,
@@ -291,15 +296,18 @@ onlineLocations.forEach((location) => {
       a: `In-person appointments are available only at the Planets At Play office in Andheri East, Mumbai. Consultations for ${location.city} are available remotely by phone or video.`,
     },
   ];
+  // Metro pages: six city-specific questions plus the six common ones that matter most (who, office, how, details, booking, guarantees).
+  const locationFaqs = metro ? [...metro.faqs, ...[0, 1, 3, 4, 9, 10].map((i) => commonFaqs[i])] : commonFaqs;
   const cityContent = getLocationContent(location.slug);
   app.get(pagePath, (req, res) => {
     res.render('pages/home', {
       location,
       cityContent,
+      metro,
       faqs: locationFaqs,
       meta: seo.meta({
         path: pagePath,
-        title: `Astrologer in ${location.city} | Alka Chaturvedi`,
+        title: `Astrologer in ${location.city} – Online Phone & Video Consultation`,
         description,
         keywords: `astrologer in ${location.city}, online astrologer in ${location.city}, Vedic astrologer ${location.city}, online kundli reading`,
         dateModified: LOCATIONS_DATE,
@@ -563,7 +571,7 @@ app.get('/llms.txt', (req, res) => {
   res.type('text/plain').send(
     `# ${site.legalName}\n\n> ${site.defaultDescription}\n\n` +
       `## Key facts\n` +
-      `- Astrologer: ${site.astrologer} (Vedic astrology / Jyotish)\n- Address: ${site.address.full}\n- Phone / WhatsApp: ${site.phoneDisplay}\n- Email: ${site.email}\n` +
+      `- Astrologer: ${site.astrologer} (Vedic astrology / Jyotish; chartered accountant by profession; born and raised in Delhi, practises in Mumbai)\n- Address: ${site.address.full}\n- Phone / WhatsApp: ${site.phoneDisplay}\n- Email: ${site.email}\n` +
       `- Consultation modes: in person (Andheri East, Mumbai), telephone, Google Meet, Zoom\n- Languages: English, Hindi, Marathi\n` +
       `- Consultation plans: ${content.plans.map((p) => `${p.name} ₹${p.price}`).join('; ')}\n` +
       `- In-person consultations: ${site.address.locality}, ${site.address.city}\n` +

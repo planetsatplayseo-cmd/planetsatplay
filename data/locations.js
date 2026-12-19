@@ -15,4 +15,8 @@ const locations = cities.map((city) => ({
 
 const onlineLocations = locations.filter((location) => location.slug !== 'mumbai');
 
-module.exports = { locations, onlineLocations };
+// Priority metros: these pages have extra in-depth content and are linked from the home page and footer.
+const METRO_SLUGS = ['delhi', 'pune', 'jaipur', 'bengaluru', 'hyderabad', 'chennai', 'kolkata', 'ahmedabad'];
+const metroLocations = METRO_SLUGS.map((slug) => locations.find((l) => l.slug === slug));
+
+module.exports = { locations, onlineLocations, metroLocations };
