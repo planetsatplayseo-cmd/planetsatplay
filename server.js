@@ -40,7 +40,7 @@ app.use(
         'font-src': ["'self'", 'https://fonts.gstatic.com', 'data:'],
         'img-src': ["'self'", 'data:', 'https:'],
         'frame-src': ['https://www.google.com', 'https://maps.google.com', 'https://www.youtube.com'],
-        'connect-src': ["'self'", 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://www.googletagmanager.com'],
+        'connect-src': ["'self'", 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com'],
         'form-action': ["'self'"],
         'upgrade-insecure-requests': IS_PROD ? [] : null,
       },

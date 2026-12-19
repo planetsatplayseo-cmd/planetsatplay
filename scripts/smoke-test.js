@@ -43,6 +43,7 @@ const server = app.listen(0, async () => {
     ok(desc && desc.replace(/&amp;/g,'&').length >= 70 && desc.replace(/&amp;/g,'&').length <= 160, `${p} description length ${desc && desc.length}`);
     ok(/<link rel="canonical" href="https:\/\/[^"]+"/.test(r.body), `${p} canonical`);
     ok(h1s === 1, `${p} has ${h1s} <h1>`);
+    ok(!site.gtmId || r.body.split(`gtm.js?id=${site.gtmId}`).length === 2, `${p} has the Google tag exactly once`);
     ok(!titles.has(title), `${p} duplicate title`); titles.add(title);
     ok(!descs.has(desc), `${p} duplicate description`); descs.add(desc);
     ok(/class="whatsapp-float"/.test(r.body), `${p} has floating WhatsApp button`);

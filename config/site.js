@@ -85,7 +85,7 @@ const site = {
     google: process.env.GOOGLE_SITE_VERIFICATION || '',
     bing: process.env.BING_SITE_VERIFICATION || '',
   },
-  gaId: process.env.GA_MEASUREMENT_ID || '', // e.g. G-XXXXXXX (optional)
+  gtmId: 'GTM-T634MZ4N', // Google tag container (holds the GA4 property); set to '' to switch tracking off
 
   images: {
     logo: '/images/planet-and-play1.png',
