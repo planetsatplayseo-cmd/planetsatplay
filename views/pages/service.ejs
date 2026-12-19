@@ -15,7 +15,7 @@
       </div>
     </div>
     <aside class="svc-side">
-      <img src="<%= svc.image %>" alt="<%= svc.name %>" width="400" height="400" loading="lazy">
+      <picture><source srcset="<%= webp(svc.image) %>" type="image/webp"><img src="<%= svc.image %>" alt="<%= svc.name %>" width="400" height="400" loading="lazy"></picture>
       <div class="svc-side__box">
         <h3>Book a <%= svc.name %> Session</h3>
         <p>Online (call / video) or at our Andheri East office.</p>
@@ -55,7 +55,7 @@
     <div class="services-grid services-grid--3">
       <% others.forEach(s => { %>
       <a class="svc-card svc-card--light" href="/<%= s.slug %>/">
-        <span class="svc-card__img"><img src="<%= s.image %>" alt="<%= s.name %>" width="300" height="300" loading="lazy"></span>
+        <span class="svc-card__img"><picture><source srcset="<%= webp(s.image) %>" type="image/webp"><img src="<%= s.image %>" alt="<%= s.name %>" width="300" height="300" loading="lazy"></picture></span>
         <h3><%= s.name %></h3><p><%= s.short %></p>
       </a>
       <% }) %>

@@ -8,7 +8,7 @@
     <div class="sign__main">
       <div class="sign__facts">
         <div class="zodiac-card zodiac-card--static">
-          <span class="zodiac-card__icon"><img src="/images/zodiac/<%= z.img %>" alt="<%= z.name %> zodiac symbol" width="110" height="86" data-glyph="<%= z.symbol %>"></span>
+          <span class="zodiac-card__icon"><picture><source srcset="<%= webp('/images/zodiac/' + z.img) %>" type="image/webp"><img src="/images/zodiac/<%= z.img %>" alt="<%= z.name %> zodiac symbol" width="110" height="86" data-glyph="<%= z.symbol %>"></picture></span>
           <h2><%= z.name %></h2><p><%= z.dates %></p>
         </div>
         <dl>

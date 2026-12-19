@@ -3,7 +3,7 @@
 <footer class="footer">
   <div class="container footer__grid">
     <div class="footer__brand">
-      <a href="/" class="logo" aria-label="<%= site.name %> – Home"><img src="<%= site.images.logo %>" alt="Planets At Play logo" width="200" height="56" loading="lazy" data-fallback="logo"></a>
+      <a href="/" class="logo" aria-label="<%= site.name %> – Home"><picture><source srcset="<%= webp(site.images.logo) %>" type="image/webp"><img src="<%= site.images.logo %>" alt="Planets At Play logo" width="200" height="61" loading="lazy" data-fallback="logo"></picture></a>
       <p><%= site.tagline %>. Vedic astrology consultations by <%= site.astrologer %> in Andheri East, Mumbai and online worldwide.</p>
       <div class="footer__social">
         <a href="<%= site.social.facebook %>" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico"><use href="#i-fb"/></svg></a>

@@ -6,22 +6,21 @@
 require('dotenv').config();
 
 const site = {
-  // SITE_URL wins if set. On Vercel without SITE_URL, the project's production address
-  // (e.g. https://planetsatplay.vercel.app) is used automatically.
+  // The one public address, used for canonicals, the sitemap and schema. SITE_URL can override it,
+  // but a *.vercel.app address is ignored so a Vercel copy can never present itself as the original.
   baseUrl: (
-    process.env.SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'https://planetsatplay.in')
+    process.env.SITE_URL && !/\.vercel\.app\/?$/i.test(process.env.SITE_URL) ? process.env.SITE_URL : 'https://planetsatplay.in'
   ).replace(/\/$/, ''),
   name: 'Planets At Play',
   legalName: 'Planets At Play – Alka Chaturvedi',
   astrologer: 'Alka Chaturvedi',
   tagline: 'Unraveling The Mysteries of the Universe',
-  defaultTitle: 'Best Astrologer in Mumbai | Alka Chaturvedi – Planets At Play',
+  defaultTitle: 'Astrologer in Mumbai | Alka Chaturvedi – Planets At Play',
   defaultDescription:
     'Alka Chaturvedi, Vedic astrologer in Andheri East, Mumbai: kundli reading, forecasts, kundli matching & muhurat. Online or in person. Call +91 98210 14802.',
   // Date the page content was last reviewed/updated. Used for sitemap <lastmod> and Article dateModified.
   // Update it whenever you change page copy.
-  contentUpdated: '2026-12-10',
+  contentUpdated: '2026-12-19',
   // Date the online location pages (/astrologer-in-<city>/) were last changed. Used for their <lastmod>.
   locationsUpdated: '2026-11-21',
   locale: 'en_IN',

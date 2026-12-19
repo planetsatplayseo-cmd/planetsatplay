@@ -6,12 +6,12 @@
     <div class="services-box">
       <div class="section-head">
         <h2 class="title title--orange"><%= typeof servicesHeading !== 'undefined' ? servicesHeading : 'Our Astrological Services' %></h2>
-        <p>Our astrology services are designed to address life's most challenging problems with accuracy and confidentiality.</p>
+        <p>Our astrology services are designed to address life's most challenging problems with care and confidentiality.</p>
       </div>
       <div class="services-grid">
         <% services.forEach(s => { %>
         <a class="svc-card" href="/<%= s.slug %>/">
-          <span class="svc-card__img"><img src="<%= s.image %>" alt="<%= s.name %> – Vedic astrology service in Mumbai" width="300" height="300" loading="lazy"></span>
+          <span class="svc-card__img"><picture><source srcset="<%= webp(s.image) %>" type="image/webp"><img src="<%= s.image %>" alt="<%= s.name %> – Vedic astrology service in Mumbai" width="300" height="300" loading="lazy"></picture></span>
           <h3><%= s.name %></h3>
           <p><%= s.short %></p>
         </a>
@@ -60,7 +60,7 @@
     <div class="pricing__intro">
       <h2 class="title"><%= typeof pricingHeading !== 'undefined' && pricingHeading ? pricingHeading : 'Astrology Consultation Fees' %></h2>
       <span class="divider"></span>
-      <p>Our Astrology Consultation Plans are designed to provide accurate insights and personalized guidance through expert astrological analysis.</p>
+      <p>Our Astrology Consultation Plans are designed to give you personalized guidance based on your birth chart.</p>
     </div>
   </div>
 </section>
@@ -77,7 +77,7 @@
     <div class="zodiac-grid">
       <% zodiac.forEach(z => { %>
       <a class="zodiac-card" href="/zodiac-signs/<%= z.slug %>/">
-        <span class="zodiac-card__icon"><img src="/images/zodiac/<%= z.img %>" alt="<%= z.name %> zodiac symbol" width="90" height="70" loading="lazy" data-glyph="<%= z.symbol %>"></span>
+        <span class="zodiac-card__icon"><picture><source srcset="<%= webp('/images/zodiac/' + z.img) %>" type="image/webp"><img src="/images/zodiac/<%= z.img %>" alt="<%= z.name %> zodiac symbol" width="90" height="70" loading="lazy" data-glyph="<%= z.symbol %>"></picture></span>
         <h3><%= z.name %></h3>
         <p><%= z.dates %></p>
       </a>

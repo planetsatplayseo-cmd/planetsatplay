@@ -77,7 +77,7 @@
 
   /* Reveal on scroll */
   if ('IntersectionObserver' in window) {
-    var targets = $$('.svc-card, .plan, .zodiac-card, .trust__list li, .hl-card, .info-card, .svc-row, .about-home__text, .about-home__img');
+    var targets = $$('.svc-card, .plan, .zodiac-card, .trust__list li, .hl-card, .info-card, .svc-row, .about-home__text'); // not .about-home__img: it is the largest image on phones, so fading it in delays LCP
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
     }, { threshold: 0.12 });

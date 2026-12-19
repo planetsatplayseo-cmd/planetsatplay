@@ -257,9 +257,9 @@ const aboutServices = [
 ];
 
 const trust = [
-  { icon: '/images/review.png', title: 'Best Reviews on Google & Everywhere', text: 'Highly rated by our clients for accurate predictions and genuine solutions.' },
-  { icon: '/images/trusted.png', title: 'Years of Trusted Experience', text: 'With strong astrological knowledge and practical expertise, we have successfully guided people across Mumbai and beyond.' },
-  { icon: '/images/100-true.png', title: 'Accurate & Honest Predictions', text: 'We provide transparent guidance based on deep horoscope analysis without false promises.' },
+  { icon: '/images/100-true.png', title: 'You Speak Directly With Alka Chaturvedi', text: 'Every consultation is one-to-one: in person in Andheri East, by phone or by video call.' },
+  { icon: '/images/100-true.png', title: 'Based on Your Full Birth Chart', text: 'Readings use your date, exact time and place of birth, not just your zodiac sign.' },
+  { icon: '/images/100-true.png', title: 'Honest Guidance, No False Promises', text: 'Fees are published upfront, and no prediction is presented as guaranteed.' },
 ];
 
 const plans = [

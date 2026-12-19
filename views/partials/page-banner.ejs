@@ -16,6 +16,6 @@
     </div>
   </div>
   <% if (typeof image !== 'undefined' && image) { %>
-  <div class="page-banner__img"><img src="<%= image %>" alt="<%= typeof imageAlt !== 'undefined' ? imageAlt : heading %>" width="700" height="520" fetchpriority="high"></div>
+  <div class="page-banner__img"><picture><source srcset="<%= webp(image) %>" type="image/webp"><img src="<%= image %>" alt="<%= typeof imageAlt !== 'undefined' ? imageAlt : heading %>" width="700" height="520" fetchpriority="high"></picture></div>
   <% } %>
 </section>

@@ -29,7 +29,7 @@
 <header class="header" id="header">
   <div class="container header__inner">
     <a href="/" class="logo" aria-label="<%= site.name %> – Home">
-      <img src="<%= site.images.logo %>" alt="Planets At Play – Astrologer Alka Chaturvedi logo" width="200" height="56" data-fallback="logo">
+      <picture><source srcset="<%= webp(site.images.logo) %>" type="image/webp"><img src="<%= site.images.logo %>" alt="Planets At Play – Astrologer Alka Chaturvedi logo" width="200" height="61" data-fallback="logo"></picture>
     </a>
     <nav class="nav" id="nav" aria-label="Main navigation">
       <ul class="nav__list">

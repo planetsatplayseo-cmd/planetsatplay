@@ -5,6 +5,8 @@
  */
 process.env.NODE_ENV = 'test';
 const http = require('http');
+const fs = require('fs');
+const path = require('path');
 const app = require('../server');
 const { services, zodiac } = require('../data/content');
 const { onlineLocations } = require('../data/locations');
@@ -49,6 +51,9 @@ const server = app.listen(0, async () => {
     try { JSON.parse(ld); } catch { ok(false, `${p} invalid JSON-LD`); }
     const noAlt = (r.body.match(/<img(?![^>]*\balt=)[^>]*>/g) || []).length;
     ok(noAlt === 0, `${p} ${noAlt} images without alt`);
+    for (const [, src] of r.body.matchAll(/(?:srcset|src)="(\/images\/[^"]+)"/g)) {
+      ok(fs.existsSync(path.join(__dirname, '../public', src)), `${p} missing image ${src}`);
+    }
     console.log(`${r.status === 200 ? '✓' : '✗'} ${p}  —  ${title}`);
   }
 

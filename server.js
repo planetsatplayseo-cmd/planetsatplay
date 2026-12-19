@@ -1,6 +1,7 @@
 require('dotenv').config();
 const path = require('path');
 const fs = require('fs');
+const crypto = require('crypto');
 const express = require('express');
 const compression = require('compression');
 const helmet = require('helmet');
@@ -52,6 +53,10 @@ app.use(compression());
 app.use((req, res, next) => {
   // Vercel preview deployments (*.vercel.app previews) must never be indexed
   if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production') res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  // 0. The production *.vercel.app address is a duplicate of the real domain: send visitors and crawlers there.
+  if (process.env.VERCEL_ENV === 'production' && /\.vercel\.app$/i.test(req.headers.host || '') && (req.method === 'GET' || req.method === 'HEAD')) {
+    return res.redirect(301, site.baseUrl + req.originalUrl);
+  }
   // 1. Force canonical host + https in production (e.g. www -> apex).
   //    On Vercel this is skipped – Vercel handles https and domain redirects itself.
   if (IS_PROD && !process.env.VERCEL && process.env.ENFORCE_CANONICAL_HOST !== 'false') {
@@ -86,15 +91,23 @@ app.use(
 app.use(express.urlencoded({ extended: false, limit: '20kb' }));
 
 /* ---------- Globals for all views ---------- */
+// Hash of the CSS + JS contents. (File dates are all identical on Vercel, so they cannot be used to bust caches.)
 const cssVersion = (() => {
-  try { return fs.statSync(path.join(__dirname, 'public/css/style.css')).mtimeMs.toFixed(0); } catch { return '1'; }
+  try {
+    const hash = crypto.createHash('sha1');
+    ['public/css/style.css', 'public/js/main.js'].forEach((f) => hash.update(fs.readFileSync(path.join(__dirname, f))));
+    return hash.digest('hex').slice(0, 10);
+  } catch { return '1'; }
 })();
+// /images/a.jpg.jpeg -> /images/a.webp. The smoke test checks that every WebP the pages refer to exists.
+const webp = (src) => src.replace(/(\.(png|jpe?g))+$/i, '.webp');
 app.use((req, res, next) => {
   res.locals.site = site;
   res.locals.services = content.services;
   res.locals.currentPath = req.path;
   res.locals.year = new Date().getFullYear();
   res.locals.assetV = cssVersion;
+  res.locals.webp = webp;
   next();
 });
 
