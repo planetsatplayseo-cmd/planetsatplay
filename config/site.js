@@ -14,6 +14,12 @@ const site = {
   name: 'Planets At Play',
   legalName: 'Planets At Play – Alka Chaturvedi',
   astrologer: 'Alka Chaturvedi',
+  // Training and membership, confirmed by the business in December 2026. Used on the pages, in schema and in llms.txt.
+  credentials: {
+    profession: 'Chartered Accountant',
+    training: ['Bhavan’s, Mumbai', 'K.P. Stellar Institute, Chennai'],
+    membership: 'Faculty of Astrological Studies, UK',
+  },
   tagline: 'Unraveling The Mysteries of the Universe',
   defaultTitle: 'Astrologer in Mumbai | Alka Chaturvedi – Planets At Play',
   defaultDescription:
@@ -68,7 +74,7 @@ const site = {
    * Only publish real, verifiable numbers.
    */
   stats: {
-    years: null,          // e.g. 20  -> "20+ Years of Experience"
+    years: 15,            // confirmed by the business, December 2026
     clients: null,        // e.g. 5000
     services: 10,         // number of astrology services offered (see aboutServices list)
     repeatPercent: null,  // e.g. 80

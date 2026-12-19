@@ -12,7 +12,7 @@
     <div class="about-home__text">
       <p class="eyebrow">Unraveling The Mysteries of the Universe | Planets at Play</p>
       <h2 class="title">Meet Alka Chaturvedi</h2>
-      <p>Alka Chaturvedi is a Vedic astrologer and a chartered accountant by profession. Born and raised in Delhi, she now practises in Andheri East, Mumbai.</p>
+      <p>Alka Chaturvedi is a Vedic astrologer and a chartered accountant by profession. Born and raised in Delhi, she has practised astrology for <%= site.stats.years %> years and now consults in Andheri East, Mumbai.</p>
       <p>For as long as she can remember, she has been fascinated by the stars. What began as curiosity grew into a lifelong calling. She went on to study Vedic astrology, numerology, birth chart interpretation and planetary remedies in depth.</p>
       <p>Her aim has never been only to predict events, but to help people understand the deeper meaning behind what they are experiencing — and to choose their next step with clarity and confidence.</p>
       <ul class="chev-list">
@@ -24,7 +24,7 @@
 </section>
 
 <% const st = site.stats; const statItems = [
-  [st.years, '+', 'Years of Experience'],
+  [st.years, '', 'Years of Experience'],
   [st.clients, '+', 'Satisfied Clients'],
   [st.services, '+', 'Astrology Services'],
   [st.repeatPercent, '%', 'Repeat Clients'],
@@ -46,6 +46,12 @@
       <h2 class="title">From Chartered Accountancy to Vedic Astrology</h2>
     </div>
     <p>Chartered accountancy was Alka Chaturvedi’s first profession, and she has also managed investments and traded in stocks. Astrology was the interest that kept growing beside it. The two are closer than they look: both start with accurate records, and both punish anyone who skips the checking.</p>
+    <h3>Training and membership</h3>
+    <ul class="check-list">
+      <% site.credentials.training.forEach((t) => { %><li><svg class="ico"><use href="#i-check"/></svg><span>Studied astrology at <strong><%= t %></strong></span></li><% }) %>
+      <li><svg class="ico"><use href="#i-check"/></svg><span>Member of the <strong><%= site.credentials.membership %></strong></span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Chartered accountant</strong> by profession</span></li>
+    </ul>
     <h3>How she reads a chart</h3>
     <ul class="check-list">
       <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Details first.</strong> The date, time and place of birth are confirmed before any interpretation, and an uncertain birth time is treated as uncertain.</span></li>

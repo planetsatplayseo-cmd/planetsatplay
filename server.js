@@ -141,7 +141,7 @@ app.get('/', (req, res) => {
       path: '/',
       title: 'Astrologer in Mumbai | Alka Chaturvedi – Planets At Play',
       description:
-        'Consult astrologer Alka Chaturvedi in Andheri East, Mumbai or online for Vedic astrology, kundli reading, marriage matching and muhurat. Call +91 98210 14802.',
+        'Alka Chaturvedi, Vedic astrologer in Mumbai with 15 years of practice: kundli reading, marriage matching and muhurat in Andheri East or online. +91 98210 14802.',
       keywords: 'astrologer in Mumbai, Vedic astrologer in Mumbai, astrologer in Andheri East, kundli reading Mumbai, horoscope matching, muhurat, Alka Chaturvedi',
       image: '/images/banner_new_1.png',
       schema: [seo.servicesList(), seo.faqPage(homeFaqs, '/')],
@@ -159,7 +159,7 @@ app.get('/about/', (req, res) => {
       path: '/about/',
       title: 'About Alka Chaturvedi | Vedic Astrologer in Mumbai',
       description:
-        'Meet Alka Chaturvedi, Vedic astrologer at Planets At Play, Mumbai — birth chart interpretation, numerology and planetary remedies for career, marriage and life.',
+        'Meet Alka Chaturvedi: 15 years in Vedic astrology, trained at Bhavan’s Mumbai and the K.P. Stellar Institute Chennai, and a chartered accountant by profession.',
       keywords: 'Alka Chaturvedi astrologer, about Planets At Play, Vedic astrologer Mumbai, numerology Mumbai',
       image: '/images/About-Home.jpg',
       pageType: 'AboutPage',
@@ -571,7 +571,7 @@ app.get('/llms.txt', (req, res) => {
   res.type('text/plain').send(
     `# ${site.legalName}\n\n> ${site.defaultDescription}\n\n` +
       `## Key facts\n` +
-      `- Astrologer: ${site.astrologer} (Vedic astrology / Jyotish; chartered accountant by profession; born and raised in Delhi, practises in Mumbai)\n- Address: ${site.address.full}\n- Phone / WhatsApp: ${site.phoneDisplay}\n- Email: ${site.email}\n` +
+      `- Astrologer: ${site.astrologer} (Vedic astrology / Jyotish; chartered accountant by profession; born and raised in Delhi, practises in Mumbai)\n- Experience: ${site.stats.years} years\n- Training: ${site.credentials.training.join('; ')}\n- Member: ${site.credentials.membership}\n- Address: ${site.address.full}\n- Phone / WhatsApp: ${site.phoneDisplay}\n- Email: ${site.email}\n` +
       `- Consultation modes: in person (Andheri East, Mumbai), telephone, Google Meet, Zoom\n- Languages: English, Hindi, Marathi\n` +
       `- Consultation plans: ${content.plans.map((p) => `${p.name} ₹${p.price}`).join('; ')}\n` +
       `- In-person consultations: ${site.address.locality}, ${site.address.city}\n` +

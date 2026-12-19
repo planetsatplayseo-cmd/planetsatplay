@@ -33,7 +33,7 @@
       <p class="eyebrow"><%= isLocationPage ? `Online consultations for ${location.city}` : 'Alka Chaturvedi · Planets At Play, Andheri East' %></p>
       <h1 class="title"><%= isLocationPage ? `Astrologer in ${location.city} – Online Vedic Consultations` : 'Astrologer in Mumbai for Vedic Astrology Guidance' %></h1>
       <% if (isLocationPage) { %>
-      <p>Looking for an astrologer in <%= location.city %>? Alka Chaturvedi offers Vedic astrology consultations online by phone or video for people in <%= location.city %>. The Planets At Play office is in Chakala, Andheri East, Mumbai; there is no local office in <%= location.city %>.</p>
+      <p>Looking for an astrologer in <%= location.city %>? Alka Chaturvedi, who has <%= site.stats.years %> years of practice, offers Vedic astrology consultations online by phone or video for people in <%= location.city %>. The Planets At Play office is in Chakala, Andheri East, Mumbai; there is no local office in <%= location.city %>.</p>
       <p>Consultations include birth-chart reading, horoscope forecasts, kundli matching for marriage and muhurat guidance. Share your date, exact time and place of birth when you enquire.</p>
       <% } else { %>
       <p>Looking for an astrologer in Mumbai? Alka Chaturvedi offers Vedic astrology consultations at Planets At Play in Chakala, Andheri East, and online. Consultations include birth-chart reading, horoscope forecasts, kundli matching for marriage and muhurat guidance.</p>
@@ -143,7 +143,8 @@
     <div class="city-facts local-seo__facts">
       <h3>Astrologer in Mumbai – at a glance</h3>
       <dl>
-        <dt>Astrologer</dt><dd><%= site.astrologer %>, Vedic astrologer (Jyotish)</dd>
+        <dt>Astrologer</dt><dd><%= site.astrologer %>, Vedic astrologer (Jyotish), <%= site.stats.years %> years of practice</dd>
+        <dt>Training</dt><dd><%= site.credentials.training.join('; ') %>. Member, <%= site.credentials.membership %></dd>
         <dt>Address</dt><dd><a href="<%= site.mapLink %>" target="_blank" rel="noopener"><%= site.address.full %></a></dd>
         <dt>Phone / WhatsApp</dt><dd><a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a></dd>
         <dt>Consultation modes</dt><dd>In person in Andheri East, phone, Google Meet or Zoom</dd>

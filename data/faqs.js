@@ -26,7 +26,7 @@ const about = [
   { q: 'What services does Planets At Play offer besides astrology readings?', a: 'Alongside chart readings, Planets At Play offers Vastu Shastra consultation, Manglik Dosha analysis, birth journals, tarot reading, palm reading and crystal ball sessions.' },
   { q: 'How is a consultation with Alka Chaturvedi different from a newspaper horoscope?', a: 'A consultation reads your own birth chart, prepared from your exact date, time and place of birth. A newspaper horoscope is a general prediction for everyone who shares a Sun sign.' },
   { q: 'Does Alka Chaturvedi suggest remedies?', a: 'Yes, where they are relevant. Remedies can include mantras, gemstones, simple rituals, charity and lifestyle guidance, and they are suggested only after studying your individual chart.' },
-  { q: 'Where is the Planets At Play office?', a: `The office is at ${site.address.full}. In-person consultations are by appointment.` },
+  { q: 'What are Alka Chaturvedi’s qualifications and experience?', a: `She has ${site.stats.years} years of astrology practice, trained at ${site.credentials.training.join(' and ')}, and is a member of the ${site.credentials.membership}. She is also a chartered accountant by profession.` },
   { q: 'Can I consult Alka Chaturvedi if I live outside Mumbai or outside India?', a: 'Yes. Consultations are available by telephone, Google Meet or Zoom, so you can consult from any city or country.' },
   { q: 'Which languages does Alka Chaturvedi consult in?', a: 'Consultations are available in English, Hindi and Marathi.' },
   { q: 'Are my birth details and questions kept confidential?', a: 'Yes. Your birth details and the questions you share are used only to prepare and conduct your consultation and are treated as confidential.' },

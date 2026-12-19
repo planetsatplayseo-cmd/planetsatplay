@@ -88,7 +88,6 @@
   $$('[data-count]').forEach(function (el) {
     var end = +el.dataset.count, start = null;
     if (!('IntersectionObserver' in window) || !end) return;
-    el.textContent = '0';
     var obs = new IntersectionObserver(function (en) {
       if (!en[0].isIntersecting) return; obs.disconnect();
       requestAnimationFrame(function step(t) {

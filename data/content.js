@@ -36,7 +36,7 @@ const faqs = [
 const homeFaqs = [
   {
     q: 'Who is the astrologer at Planets At Play in Mumbai?',
-    a: 'Alka Chaturvedi offers Vedic astrology consultations at Planets At Play in Chakala, Andheri East, Mumbai.',
+    a: 'Alka Chaturvedi, a Vedic astrologer with 15 years of practice, consults at Planets At Play in Chakala, Andheri East, Mumbai. She trained at Bhavan’s, Mumbai and the K.P. Stellar Institute, Chennai.',
   },
   {
     q: 'Where can I consult an astrologer in Mumbai?',
@@ -64,7 +64,7 @@ const homeFaqs = [
   },
   {
     q: 'Who is the best astrologer in Mumbai?',
-    a: 'There is no official ranking, so compare astrologers on who actually reads your chart, clear fees, real reviews and honest limits. Alka Chaturvedi is a Vedic astrologer and chartered accountant in Andheri East who reads every chart personally.',
+    a: 'There is no official ranking, so compare astrologers on who actually reads your chart, clear fees, real reviews and honest limits. Alka Chaturvedi has 15 years of practice in Vedic astrology, is a member of the Faculty of Astrological Studies, UK, and reads every chart personally.',
   },
   {
     q: 'Can I consult from outside Mumbai?',
