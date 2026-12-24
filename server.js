@@ -160,7 +160,7 @@ app.get('/about/', (req, res) => {
       path: '/about/',
       title: 'About Alka Chaturvedi | Vedic Astrologer in Mumbai',
       description:
-        'Meet Alka Chaturvedi: 15 years in Vedic astrology, trained at Bhavan’s Mumbai and the K.P. Stellar Institute Chennai, and a chartered accountant by profession.',
+        'About Alka Chaturvedi: 15 years in Vedic astrology, trained at Bhavan’s Mumbai and the K.P. Stellar Institute Chennai, and a chartered accountant by profession.',
       keywords: 'Alka Chaturvedi astrologer, about Planets At Play, Vedic astrologer Mumbai, numerology Mumbai',
       image: '/images/About-Home.jpg',
       pageType: 'AboutPage',
@@ -230,8 +230,8 @@ app.get('/astrologers-in-india/', (req, res) => {
     otherLocations,
     meta: seo.meta({
       path: '/astrologers-in-india/',
-      title: `Online Astrology Consultations in ${locations.length} Indian Cities`,
-      description: `Find online Vedic astrology consultations by phone or video in ${locations.length} Indian cities. Planets At Play is based in Andheri East, Mumbai.`,
+      title: `Online Astrologers in India – Consult from ${locations.length} Cities`,
+      description: `Looking for online astrologers in India? Consult Alka Chaturvedi by phone or video from ${locations.length} cities. Planets At Play is based in Andheri East, Mumbai.`,
       keywords: 'online astrologer India, online astrology consultation cities, Vedic astrologer online',
       pageType: 'CollectionPage',
       crumbs: [{ name: 'Online Consultations by City', path: '/astrologers-in-india/' }],
@@ -247,7 +247,7 @@ onlineLocations.forEach((location) => {
   const pagePath = `/astrologer-in-${location.slug}/`;
   const metro = cityDepth[location.slug];
   const description = metro ? metro.description :
-    `Online Vedic astrology consultations in ${location.city} with Alka Chaturvedi. Kundli, marriage, career and muhurat guidance by phone or video.`;
+    `Online astrologer for ${location.city}: consult Alka Chaturvedi by phone or video on kundli reading, marriage matching, career and muhurat.`;
   const commonFaqs = [
     {
       q: `Who is the astrologer available online in ${location.city}?`,
@@ -388,7 +388,7 @@ app.get('/reviews/', (req, res) => {
       path: '/reviews/',
       title: 'Client Reviews | Alka Chaturvedi, Astrologer in Mumbai',
       description:
-        'Read what clients say about their astrology consultations with Alka Chaturvedi at Planets At Play, Andheri East, Mumbai, and share your own experience.',
+        'Client reviews of astrology consultations with Alka Chaturvedi at Planets At Play, Andheri East, Mumbai. Consulted with her? Share your own experience.',
       keywords: 'Planets At Play reviews, Alka Chaturvedi reviews, astrologer Mumbai reviews',
       crumbs: [{ name: 'Reviews', path: '/reviews/' }],
       schema: [seo.faqPage(faqData.reviews, '/reviews/')],
@@ -404,7 +404,7 @@ const contactMeta = () =>
     path: '/contact/',
     title: 'Contact Astrologer Alka Chaturvedi | Andheri East, Mumbai',
     description:
-      'Book a consultation with Alka Chaturvedi at OIA House, Chakala, Andheri East, Mumbai 400099. Call +91 98210 14802 or email info@planetsatplay.in.',
+      'Contact astrologer Alka Chaturvedi at OIA House, Chakala, Andheri East, Mumbai 400099. Call +91 98210 14802 or email info@planetsatplay.in.',
     keywords: 'contact astrologer Mumbai, astrologer Andheri East address, book astrology consultation',
     pageType: 'ContactPage',
     crumbs: [{ name: 'Contact Us', path: '/contact/' }],
@@ -456,7 +456,7 @@ app.get('/thank-you/', (req, res) => {
 app.get('/privacy-policy/', (req, res) => {
   res.render('pages/simple', {
     page: 'privacy',
-    meta: seo.meta({ path: '/privacy-policy/', title: 'Privacy Policy | Planets At Play', description: 'How Planets At Play, Mumbai collects, uses and protects your personal details and birth details when you book an astrology consultation.', crumbs: [{ name: 'Privacy Policy', path: '/privacy-policy/' }], schema: [seo.faqPage(faqData.privacy, '/privacy-policy/')] }),
+    meta: seo.meta({ path: '/privacy-policy/', title: 'Privacy Policy | Planets At Play', description: 'Privacy policy: how Planets At Play, Mumbai collects, uses and protects your personal details and birth details when you book an astrology consultation.', crumbs: [{ name: 'Privacy Policy', path: '/privacy-policy/' }], schema: [seo.faqPage(faqData.privacy, '/privacy-policy/')] }),
     faqs: faqData.privacy,
     faqHeading: 'Privacy – FAQs',
   });
@@ -465,7 +465,7 @@ app.get('/privacy-policy/', (req, res) => {
 app.get('/terms-and-conditions/', (req, res) => {
   res.render('pages/simple', {
     page: 'terms',
-    meta: seo.meta({ path: '/terms-and-conditions/', title: 'Terms & Conditions | Planets At Play', description: 'Terms for astrology consultations and written reports from Planets At Play, Mumbai: fees, advance payment, rescheduling and refunds.', crumbs: [{ name: 'Terms & Conditions', path: '/terms-and-conditions/' }], schema: [seo.faqPage(faqData.terms, '/terms-and-conditions/')] }),
+    meta: seo.meta({ path: '/terms-and-conditions/', title: 'Terms and Conditions | Planets At Play', description: 'Terms and conditions for astrology consultations and written reports from Planets At Play, Mumbai: fees, advance payment, rescheduling and refunds.', crumbs: [{ name: 'Terms & Conditions', path: '/terms-and-conditions/' }], schema: [seo.faqPage(faqData.terms, '/terms-and-conditions/')] }),
     faqs: faqData.terms,
     faqHeading: 'Terms & Conditions – FAQs',
   });
@@ -473,7 +473,7 @@ app.get('/terms-and-conditions/', (req, res) => {
 
 app.get('/sitemap/', (req, res) => {
   res.render('pages/html-sitemap', {
-    meta: seo.meta({ path: '/sitemap/', title: 'Sitemap | Planets At Play – Astrologer in Mumbai', description: 'Browse every page on the Planets At Play website: astrology services, zodiac sign guides, reviews, contact details and policies.', crumbs: [{ name: 'Sitemap', path: '/sitemap/' }], schema: [seo.faqPage(faqData.htmlSitemap, '/sitemap/')] }),
+    meta: seo.meta({ path: '/sitemap/', title: 'Sitemap | Planets At Play – Astrologer in Mumbai', description: 'Sitemap of the Planets At Play website. Browse every page: astrology services, zodiac sign guides, reviews, contact details and policies.', crumbs: [{ name: 'Sitemap', path: '/sitemap/' }], schema: [seo.faqPage(faqData.htmlSitemap, '/sitemap/')] }),
     ...content,
     locations,
     faqs: faqData.htmlSitemap,

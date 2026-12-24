@@ -26,9 +26,9 @@ const site = {
     'Alka Chaturvedi, Vedic astrologer in Andheri East, Mumbai: kundli reading, forecasts, kundli matching & muhurat. Online or in person. Call +91 98210 14802.',
   // Date the page content was last reviewed/updated. Used for sitemap <lastmod> and Article dateModified.
   // Update it whenever you change page copy.
-  contentUpdated: '2026-12-19',
+  contentUpdated: '2026-12-24',
   // Date the online location pages (/astrologer-in-<city>/) were last changed. Used for their <lastmod>.
-  locationsUpdated: '2026-12-19',
+  locationsUpdated: '2026-12-24',
   locale: 'en_IN',
   lang: 'en-IN',
   themeColor: '#DB7117',

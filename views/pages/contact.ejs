@@ -1,7 +1,7 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
 
-<%- include('../partials/page-banner', { heading: 'Contact Us', sub: 'Get in touch with us — we’d love to hear from you.' }) %>
+<%- include('../partials/page-banner', { heading: 'Contact Astrologer Alka Chaturvedi', sub: 'Call, WhatsApp or send a message to book a consultation in Andheri East, Mumbai or online.' }) %>
 
 <section class="section">
   <div class="container contact__grid">
@@ -42,6 +42,22 @@
       <% contactServices.forEach(s => { %><li><svg class="ico"><use href="#i-check"/></svg><%= s %></li><% }) %>
     </ul>
     <p class="light">Reach out today and take an informed, positive step forward.</p>
+  </div>
+</section>
+
+<section class="section guide">
+  <div class="container narrow">
+    <div class="section-head">
+      <h2 class="title">How to Book Your Consultation</h2>
+    </div>
+    <p>The quickest way to book is to call or WhatsApp <a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a>. Say what you would like to discuss and whether you prefer to meet at the Andheri East office or speak by phone, Google Meet or Zoom. Visits to the office are by appointment, so please confirm your time before you travel.</p>
+    <h3>Have these details ready</h3>
+    <ul class="check-list">
+      <li><svg class="ico"><use href="#i-check"/></svg><span>Your date, exact time and place of birth. If you are unsure of the time, tell us.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><span>For kundli matching, the same details for both partners.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><span>For a muhurat, the type of event, the city and the dates that suit you.</span></li>
+    </ul>
+    <p>Consultations are held in English, Hindi and Marathi. If you live outside Mumbai, see <a href="/astrologers-in-india/">online consultations by city</a>, or read more <a href="/about/">about Alka Chaturvedi</a> and her <a href="/services/">astrology services</a>.</p>
   </div>
 </section>
 

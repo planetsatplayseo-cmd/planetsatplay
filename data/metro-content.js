@@ -7,7 +7,7 @@
  */
 module.exports = {
   delhi: {
-    description: 'Consult Alka Chaturvedi, born and raised in Delhi, online by phone or video. Kundli reading, marriage matching, career and muhurat guidance for Delhi NCR.',
+    description: 'Online astrologer for Delhi NCR: consult Alka Chaturvedi, born and raised in Delhi, by phone or video on kundli, marriage matching, career and muhurat.',
     guide: [
       {
         title: 'An astrologer who grew up in Delhi',

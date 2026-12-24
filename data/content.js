@@ -116,7 +116,7 @@ const services = [
       'Vedic birth chart (kundli) reading in Andheri East, Mumbai & online. Understand your personality, career, relationships and life path with Alka Chaturvedi.',
     keywords: 'birth chart reading Mumbai, kundli reading, natal chart, janam kundli analysis, Vedic astrologer Andheri',
     eyebrow: 'Unlock the Secrets of Your Birth Chart',
-    h1: 'Birth Chart Reading',
+    h1: 'Birth Chart Reading in Mumbai',
     h2: 'Discover What Your Birth Chart Can Reveal',
     intro: [
       'Your birth chart is a personalised snapshot of the sky at the exact time and place you were born. In Vedic astrology it describes your personality, emotions, strengths, relationships, career direction and the patterns that repeat through your life.',
@@ -153,7 +153,7 @@ const services = [
       'Personal horoscope forecast from your birth chart and current transits: career, money, relationship and health predictions by astrologer Alka Chaturvedi.',
     keywords: 'horoscope forecast, yearly horoscope prediction, career prediction astrology, astrologer Mumbai, dasha prediction',
     eyebrow: 'Guidance That Brings Clarity, Balance & Direction',
-    h1: 'Forecast',
+    h1: 'Horoscope Forecast and Predictions',
     h2: 'Prepare for the Next Chapter',
     intro: [
       'A horoscope forecast shows how the current planetary transits and your running dasha (planetary period) influence the days, months and year ahead. It helps you recognise favourable windows, prepare for slower phases and handle decisions with a calmer mind.',
@@ -187,12 +187,12 @@ const services = [
     short: 'Shared values grow stronger as your stars align in harmony now.',
     image: '/images/matching-of-horoscope.jpg',
     pageImage: '/images/photo-2.jpg.jpeg',
-    title: 'Kundli Matching for Marriage in Mumbai | Planets At Play',
+    title: 'Matching of Horoscope & Kundli for Marriage in Mumbai',
     description:
-      'Kundli matching for marriage: Guna Milan, Mangal Dosha and full chart compatibility by Vedic astrologer Alka Chaturvedi, Andheri East, Mumbai.',
+      'Matching of horoscope and kundli for marriage: Guna Milan, Mangal Dosha and full chart compatibility by Vedic astrologer Alka Chaturvedi, Andheri East, Mumbai.',
     keywords: 'kundli matching Mumbai, horoscope matching for marriage, guna milan, mangal dosha, marriage compatibility astrologer',
     eyebrow: 'Compatibility Beyond the Score',
-    h1: 'Matching Of Horoscope',
+    h1: 'Matching of Horoscope for Marriage',
     h2: 'Kundli Matching for a Harmonious Marriage',
     intro: [
       'Horoscope matching, also known as kundli matching, compares the birth charts of two partners to understand emotional compatibility, communication, shared values and the foundation of the relationship.',
@@ -234,7 +234,7 @@ const services = [
       'Auspicious muhurat for marriage, griha pravesh, business launch, vehicle or property purchase. Personalised Vedic muhurat by Alka Chaturvedi, Mumbai.',
     keywords: 'shubh muhurat, marriage muhurat, griha pravesh muhurat, business opening muhurat, astrologer Mumbai',
     eyebrow: 'Choosing the Right Time for Every Important Beginning',
-    h1: 'Muhurat',
+    h1: 'Shubh Muhurat Consultation in Mumbai',
     h2: 'Auspicious Muhurat for Every New Beginning',
     intro: [
       'A muhurat is a carefully chosen date and time for beginning something important. In Vedic astrology it is selected using the Panchang, planetary positions, nakshatras and — for personal events — the birth charts of the people involved.',

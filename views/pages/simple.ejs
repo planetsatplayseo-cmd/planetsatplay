@@ -12,7 +12,7 @@
   </section>
 
 <% } else if (page === 'thank-you') { %>
-  <%- include('../partials/page-banner', { heading: 'Thank You!' }) %>
+  <%- include('../partials/page-banner', { heading: 'Thank You for Your Enquiry' }) %>
   <section class="section">
     <div class="container narrow center">
       <h2 class="title title--sm">Your request has been received</h2>
@@ -22,7 +22,7 @@
   </section>
 
 <% } else if (page === 'privacy') { %>
-  <%- include('../partials/page-banner', { heading: 'Privacy Policy' }) %>
+  <%- include('../partials/page-banner', { heading: 'Planets At Play Privacy Policy' }) %>
   <section class="section legal">
     <div class="container narrow">
       <p>This Privacy Policy explains how <%= site.legalName %> (“we”, “us”) handles information you share through <%= site.baseUrl.replace('https://', '') %>.</p>
@@ -42,7 +42,7 @@
   </section>
 
 <% } else if (page === 'terms') { %>
-  <%- include('../partials/page-banner', { heading: 'Terms & Conditions' }) %>
+  <%- include('../partials/page-banner', { heading: 'Terms and Conditions' }) %>
   <section class="section legal">
     <div class="container narrow">
       <p>By booking a consultation or using this website you agree to the following terms.</p>
