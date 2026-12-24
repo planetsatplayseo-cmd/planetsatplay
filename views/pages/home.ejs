@@ -150,7 +150,7 @@
         <dt>Consultation modes</dt><dd>In person in Andheri East, phone, Google Meet or Zoom</dd>
         <dt>Languages</dt><dd>English, Hindi, Marathi</dd>
         <dt>Fees</dt><dd><%= plans.map(p => `${p.name} ₹${p.price.toLocaleString('en-IN')}`).join(' · ') %></dd>
-        <dt>Services</dt><dd><%- services.map(s => `<a href="/${s.slug}/">${s.name}</a>`).join(', ') %></dd>
+        <dt>Services</dt><dd><%- services.map(s => `<a href="/${s.slug}/">${s.name.replace(/&/g, '&amp;')}</a>`).join(', ') %></dd>
       </dl>
     </div>
     <% } %>

@@ -86,11 +86,11 @@ const homeFaqs = [
 
 // "What can an astrologer in Mumbai help you with?" cards on the home page
 const homeTopics = [
-  { title: 'Marriage and kundli matching', text: 'Guna Milan is the first step. Both full charts are then compared, including Mangal Dosha, the seventh house and the dashas that run after the wedding.', href: '/matching-of-horoscope/', link: 'Kundli matching' },
-  { title: 'Career and job changes', text: 'A resignation, a promotion that has stalled, an offer in another city. The tenth house and your current dasha help you judge the timing.', href: '/forecast/', link: 'Career forecast' },
+  { title: 'Marriage and kundli matching', text: 'Guna Milan is the first step. Both full charts are then compared, including Mangal Dosha, the seventh house and the dashas that run after the wedding.', href: '/matching-of-horoscope/', link: 'Kundali matching' },
+  { title: 'Career and job changes', text: 'A resignation, a promotion that has stalled, an offer in another city. The tenth house and your current dasha help you judge the timing.', href: '/career-prediction-astrology/', link: 'Career prediction' },
   { title: 'Business and partnerships', text: 'Starting up, expanding or taking on a partner. Alka Chaturvedi is also a chartered accountant, so you can talk business in plain terms.', href: '/birth-chart-reading/', link: 'Birth chart reading' },
   { title: 'Moving into a new home', text: 'In Mumbai, possession dates rarely wait. Shortlist a griha pravesh or registration muhurat that fits both the panchang and your builder.', href: '/muhurat/', link: 'Muhurat guidance' },
-  { title: 'Relationships and family', text: 'Delays in marriage, differences at home, worries about a child’s direction. A reading looks at the pattern and at when it is likely to ease.', href: '/birth-chart-reading/', link: 'Understand your chart' },
+  { title: 'Relationships and family', text: 'Delays in marriage, differences at home, worries about a child’s direction. A reading looks at the pattern and at when it is likely to ease.', href: '/relationship-guidance/', link: 'Relationship guidance' },
   { title: 'The year ahead', text: 'An annual forecast follows your dasha and the main transits, so you can plan the stronger months and go carefully in the others.', href: '/forecast/', link: 'Yearly forecast' },
 ];
 
@@ -104,7 +104,7 @@ const homeChecks = [
   { title: 'You can check the address.', text: 'Planets At Play is at OIA House, Cardinal Gracious Road, Chakala, Andheri East.' },
 ];
 
-const services = [
+const coreServices = [
   {
     slug: 'birth-chart-reading',
     name: 'Birth Chart Reading',
@@ -183,19 +183,19 @@ const services = [
   },
   {
     slug: 'matching-of-horoscope',
-    name: 'Matching of Horoscope',
+    name: 'Kundali Matching',
     short: 'Shared values grow stronger as your stars align in harmony now.',
     image: '/images/matching-of-horoscope.jpg',
     pageImage: '/images/photo-2.jpg.jpeg',
-    title: 'Matching of Horoscope & Kundli for Marriage in Mumbai',
+    title: 'Kundali Matching for Marriage in Mumbai | Alka Chaturvedi',
     description:
-      'Matching of horoscope and kundli for marriage: Guna Milan, Mangal Dosha and full chart compatibility by Vedic astrologer Alka Chaturvedi, Andheri East, Mumbai.',
-    keywords: 'kundli matching Mumbai, horoscope matching for marriage, guna milan, mangal dosha, marriage compatibility astrologer',
+      'Kundali matching (matching of horoscope) for marriage: Guna Milan, Mangal Dosha and full chart reading by astrologer Alka Chaturvedi, Mumbai.',
+    keywords: 'kundali matching, kundli matching Mumbai, horoscope matching for marriage, guna milan, mangal dosha, marriage compatibility astrologer',
     eyebrow: 'Compatibility Beyond the Score',
-    h1: 'Matching of Horoscope for Marriage',
-    h2: 'Kundli Matching for a Harmonious Marriage',
+    h1: 'Kundali Matching for Marriage in Mumbai',
+    h2: 'Matching of Horoscope for a Harmonious Marriage',
     intro: [
-      'Horoscope matching, also known as kundli matching, compares the birth charts of two partners to understand emotional compatibility, communication, shared values and the foundation of the relationship.',
+      'Kundali matching, also spelled kundli matching or called horoscope matching, compares the birth charts of two partners to understand emotional compatibility, communication, shared values and the foundation of the relationship.',
       'Differences between partners are normal — the purpose of matching is not a pass-or-fail verdict but practical guidance on where the relationship is naturally strong and where it needs understanding and effort.',
       'Along with the traditional Guna Milan (Ashtakoota) score and Mangal Dosha check, Alka Chaturvedi reviews the Moon signs, Venus and Mars, the seventh house of marriage and the planetary periods running in both charts.',
     ],
@@ -221,6 +221,29 @@ const services = [
       'Attitudes towards money and lifestyle',
       'Manglik / Mangal Dosha and its remedies',
       'Long-term strengths of the partnership',
+    ],
+    sections: [
+      {
+        title: 'What the 36 Gunas Measure',
+        paras: ['Guna Milan, or Ashtakoota, compares the Moon’s nakshatra and sign in both charts across eight factors:'],
+        list: [
+          'Varna (1 point): outlook and approach to duty',
+          'Vashya (2 points): mutual influence',
+          'Tara (3 points): well-being, read from the birth stars',
+          'Yoni (4 points): physical and instinctive compatibility',
+          'Graha Maitri (5 points): friendship between the Moon-sign lords',
+          'Gana (6 points): temperament',
+          'Bhakoot (7 points): emotional and family harmony',
+          'Nadi (8 points): traditionally linked with health and children',
+        ],
+      },
+      {
+        title: 'When the Score and the Charts Disagree',
+        paras: [
+          'A total of 18 or more is the usual benchmark, yet the total can mislead in both directions. A pair with 28 points may have difficult seventh houses, while a pair with 16 may have charts that support each other well. Nadi and Bhakoot dosha also have traditional exceptions, which should be checked before a proposal is refused.',
+          'Matching describes compatibility. It is not a medical test, so please discuss health or genetic questions with a doctor. If you are already together and facing difficulties, see <a href="/relationship-guidance/">relationship guidance</a> instead.',
+        ],
+      },
     ],
   },
   {
@@ -266,6 +289,9 @@ const services = [
     ],
   },
 ];
+
+// The four core services come first; topic pages follow (see extra-services.js).
+const services = [...coreServices, ...require('./extra-services')];
 
 const aboutServices = [
   'Vastu Shastra Consultation',
@@ -354,4 +380,4 @@ const contactServices = [
   'Muhurat and auspicious-date guidance',
 ];
 
-module.exports = { faqs, homeFaqs, homeTopics, homeChecks, services, aboutServices, trust, plans, zodiac, contactServices };
+module.exports = { faqs, homeFaqs, homeTopics, homeChecks, services, coreServices, aboutServices, trust, plans, zodiac, contactServices };

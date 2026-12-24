@@ -1,13 +1,14 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
 
-<%- include('../partials/page-banner', { heading: svc.h1, sub: svc.eyebrow, image: svc.pageImage, imageAlt: svc.name + ' – Vedic astrology consultation in Mumbai' }) %>
+<%- include('../partials/page-banner', { heading: svc.h1, sub: svc.eyebrow, image: svc.pageImage, imageAlt: svc.notice ? 'A calm moon and lotus' : svc.name + ' with Alka Chaturvedi in Mumbai' }) %>
 
 <section class="section">
   <div class="container svc-intro">
     <div>
       <p class="eyebrow"><%= svc.eyebrow %></p>
       <h2 class="title"><%= svc.h2 %></h2>
+      <% if (svc.notice) { %><div class="svc-notice" role="note"><h3><%= svc.notice.title %></h3><p><%= svc.notice.text %></p><p><a href="tel:14416">Call Tele-MANAS 14416</a> · <a href="tel:112">Emergency 112</a></p></div><% } %>
       <% svc.intro.forEach(p => { %><p><%= p %></p><% }) %>
       <div class="btn-row">
         <a href="<%= site.bookingUrl %>" target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a>
@@ -15,7 +16,7 @@
       </div>
     </div>
     <aside class="svc-side">
-      <picture><source srcset="<%= webp(svc.image) %>" type="image/webp"><img src="<%= svc.image %>" alt="<%= svc.name %>" width="400" height="400" loading="lazy"></picture>
+      <% if (svc.image !== svc.pageImage) { %><picture><source srcset="<%= webp(svc.image) %>" type="image/webp"><img src="<%= svc.image %>" alt="<%= svc.name %>" width="400" height="400" loading="lazy"></picture><% } %>
       <div class="svc-side__box">
         <h3>Book a <%= svc.name %> Session</h3>
         <p>Online (call / video) or at our Andheri East office.</p>
@@ -45,6 +46,11 @@
       <% svc.list.forEach(l => { %><li><svg class="ico"><use href="#i-check"/></svg><%= l %></li><% }) %>
     </ul>
     <% } %>
+    <% (svc.sections || []).forEach(sec => { %>
+    <h2 class="title title--sm"><%= sec.title %></h2>
+    <% sec.paras.forEach(p => { %><p><%- p %></p><% }) %>
+    <% if (sec.list) { %><ul class="check-list"><% sec.list.forEach(l => { %><li><svg class="ico"><use href="#i-check"/></svg><%= l %></li><% }) %></ul><% } %>
+    <% }) %>
     <p>Ready to begin? <a href="/contact/">Contact us</a> or choose one of our <a href="/#pricing">consultation plans</a>.</p>
   </div>
 </section>
@@ -64,5 +70,5 @@
 </section>
 
 <%- include('../partials/sections', { which: 'faq' }) %>
-<%- include('../partials/sections', { which: 'cta' }) %>
+<% if (!svc.notice) { %><%- include('../partials/sections', { which: 'cta' }) %><% } %>
 <%- include('../partials/footer') %>

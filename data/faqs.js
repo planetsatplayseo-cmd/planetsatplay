@@ -36,7 +36,7 @@ const about = [
 
 /* ------------------------------------------------------------------ Services overview */
 const servicesPage = [
-  { q: 'What astrology services does Planets At Play offer?', a: 'The four core services are birth-chart (kundli) reading, horoscope forecast, kundli matching for marriage and muhurat (auspicious timing). Vastu, Manglik Dosha, tarot, palm reading and other consultations are also available.' },
+  { q: 'What astrology services does Planets At Play offer?', a: 'The four core services are birth-chart (kundli) reading, horoscope forecast, kundli matching for marriage and muhurat (auspicious timing). There are also consultations for career, relationships, overseas travel, Vastu, and support during anxiety or depression alongside medical care. Manglik Dosha, tarot and palm reading are available too.' },
   { q: 'Which astrology service should I choose?', a: 'Choose a birth-chart reading to understand yourself and your life patterns, a forecast for the year ahead, kundli matching before marriage, and muhurat to pick a date for an important event.' },
   { q: 'How much does an astrology consultation cost at Planets At Play?', a: `The Online Consultation Plan is ${ONLINE}, the Personal Consultation Plan is ${PERSONAL} and the Written Astrology Package is ${WRITTEN}, each as a one-time fee.` },
   { q: 'What is included in the Online Consultation Plan?', a: `For ${ONLINE} you get a live consultation by telephone, Google Meet or Zoom, answers to your specific questions, and practical guidance and remedies.` },
@@ -52,6 +52,7 @@ const servicesPage = [
 
 /* ------------------------------------------------------------------ Individual services */
 const serviceFaqs = {
+  ...Object.fromEntries(require('./extra-services').map((s) => [s.slug, s.faqs])),
   'birth-chart-reading': [
     { q: 'What is a birth chart reading?', a: 'A birth chart reading interprets the positions of the planets at the exact moment and place you were born. It describes your personality, strengths, challenges and the timing of important life phases.' },
     { q: 'Is a birth chart the same as a kundli?', a: 'Yes. Birth chart, natal chart, janam kundli and kundali are different names for the same map of the sky at your birth.' },
@@ -219,8 +220,8 @@ const terms = [
 
 /* ------------------------------------------------------------------ HTML sitemap */
 const htmlSitemap = [
-  { q: 'What pages are on the Planets At Play website?', a: 'The site has a homepage, About, Services, four service pages, twelve zodiac sign guides, online consultation pages for 54 cities, Reviews, Contact and policy pages — all listed on this sitemap.' },
-  { q: 'Where can I find the astrology services?', a: 'Open Services, or go directly to Birth Chart Reading, Forecast, Matching of Horoscope or Muhurat from the Services column of this sitemap.' },
+  { q: 'What pages are on the Planets At Play website?', a: 'The site has a homepage, About, Services, nine service pages, twelve zodiac sign guides, online consultation pages for 54 cities, Reviews, Contact and policy pages — all listed on this sitemap.' },
+  { q: 'Where can I find the astrology services?', a: 'Open Services, or go directly to Birth Chart Reading, Forecast, Kundali Matching, Muhurat, Career Prediction or Vastu Consultation from the Services column of this sitemap.' },
   { q: 'Where can I read about my zodiac sign?', a: 'Use the Zodiac Signs column to open the guide for your sign, or the All Zodiac Signs page for an overview.' },
   { q: 'Is there a page for my city?', a: 'Yes, for 55 Indian cities. Use the Astrologer by City column; Mumbai links to the homepage because the office is in Andheri East.' },
   { q: 'Where can I find the office address and map?', a: `On the Contact Us page. The office is at ${site.address.full}.` },

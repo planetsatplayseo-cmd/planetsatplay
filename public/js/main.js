@@ -86,7 +86,7 @@
 
   /* Google Analytics: phone, WhatsApp and booking clicks, with the city page and where on the page the link sits */
   function contactEvent(href) {
-    if (/^tel:/.test(href)) return 'phone_click';
+    if (/^tel:\+91/.test(href)) return 'phone_click'; // our own number, not the short-code helplines
     if (/^https:\/\/wa\.me\//.test(href)) return 'whatsapp_click';
     if (/^https:\/\/forms\.gle\//.test(href)) return 'booking_click';
     return '';

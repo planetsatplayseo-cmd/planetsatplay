@@ -21,7 +21,7 @@
       <span>Service</span>
       <select name="service">
         <option value="">Select a service</option>
-        <% ['Birth Chart Reading','Forecast','Matching of Horoscope','Muhurat','Vastu Shastra Consultation','Manglik Dosha','Tarot Reading','Palm Reading','Online Consultation Plan (₹2500)','Personal Consultation Plan (₹5100)','Written Astrology Package (₹11000)','Other'].forEach(o => { %>
+        <% [...services.map(s => s.name),'Manglik Dosha','Tarot Reading','Palm Reading','Online Consultation Plan (₹2500)','Personal Consultation Plan (₹5100)','Written Astrology Package (₹11000)','Other'].forEach(o => { %>
           <option <%= form.service === o ? 'selected' : '' %>><%= o %></option>
         <% }) %>
       </select>

@@ -9,7 +9,7 @@
         <p>Our astrology services are designed to address life's most challenging problems with care and confidentiality.</p>
       </div>
       <div class="services-grid">
-        <% services.forEach(s => { %>
+        <% coreServices.forEach(s => { %>
         <a class="svc-card" href="/<%= s.slug %>/">
           <span class="svc-card__img"><picture><source srcset="<%= webp(s.image) %>" type="image/webp"><img src="<%= s.image %>" alt="<%= s.name %> – Vedic astrology service in Mumbai" width="300" height="300" loading="lazy"></picture></span>
           <h3><%= s.name %></h3>
@@ -17,6 +17,12 @@
         </a>
         <% }) %>
       </div>
+      <nav class="city-nearby services-more" aria-label="More consultations">
+        <h3>More consultations</h3>
+        <ul>
+          <% services.filter(s => !coreServices.includes(s)).forEach(s => { %><li><a href="/<%= s.slug %>/"><%= s.name %></a></li><% }) %>
+        </ul>
+      </nav>
     </div>
   </div>
 </section>

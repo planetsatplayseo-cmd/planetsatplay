@@ -105,6 +105,7 @@ const webp = (src) => src.replace(/(\.(png|jpe?g))+$/i, '.webp');
 app.use((req, res, next) => {
   res.locals.site = site;
   res.locals.services = content.services;
+  res.locals.coreServices = content.coreServices;
   res.locals.currentPath = req.path;
   res.locals.year = new Date().getFullYear();
   res.locals.assetV = cssVersion;
@@ -121,6 +122,10 @@ const legacy = {
   '/review/': '/reviews/',
   '/testimonials/': '/reviews/',
   '/kundli-matching/': '/matching-of-horoscope/',
+  '/kundali-matching/': '/matching-of-horoscope/',
+  '/career-astrology/': '/career-prediction-astrology/',
+  '/vastu-consultant/': '/vastu-consultant-in-mumbai/',
+  '/vastu-consultant-in-india/': '/vastu-consultant-in-mumbai/',
   '/horoscope-matching/': '/matching-of-horoscope/',
   '/zodiac/': '/zodiac-signs/',
 };
@@ -180,7 +185,7 @@ app.get('/services/', (req, res) => {
       path: '/services/',
       title: 'Astrology Services in Mumbai | Kundli, Matching & Muhurat',
       description:
-        'Vedic astrology services by Alka Chaturvedi, Andheri East: birth chart reading, horoscope forecast, kundli matching for marriage and shubh muhurat.',
+        'Astrology services in Mumbai by Alka Chaturvedi: birth chart, forecast, kundali matching, muhurat, career, relationships, overseas travel and Vastu.',
       keywords: 'astrology services Mumbai, kundli reading, horoscope matching, muhurat consultation, Vedic astrologer',
       image: '/images/birth-chart-reding.jpg.jpeg',
       pageType: 'CollectionPage',
@@ -197,7 +202,8 @@ services.forEach((svc) => {
   app.get(`/${svc.slug}/`, (req, res) => {
     res.render('pages/service', {
       svc,
-      others: services.filter((s) => s.slug !== svc.slug),
+      // The next six services, wrapping round, so every service page is linked from several others.
+      others: [...services.slice(services.indexOf(svc) + 1), ...services.slice(0, services.indexOf(svc))].slice(0, 6),
       meta: seo.meta({
         path: `/${svc.slug}/`,
         title: svc.title,

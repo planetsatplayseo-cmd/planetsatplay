@@ -442,3 +442,11 @@ body.menu-open .whatsapp-float, body.menu-open .call-float, body.menu-open .to-t
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Extra services ---------- */
+.services-more { margin-top: 34px; }
+.services-more h3 { font-size: 18px; color: var(--ink); }
+.svc-notice { background: var(--peach); border-left: 5px solid var(--orange-dark); border-radius: 8px; padding: 20px 24px; margin: 0 0 24px; color: var(--ink); }
+.svc-notice h3 { font-size: 18px; margin-bottom: 6px; }
+.svc-notice p { color: var(--ink); margin: 0 0 8px; }
+.svc-notice a { font-weight: 700; }
