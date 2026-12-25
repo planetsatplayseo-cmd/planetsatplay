@@ -450,3 +450,8 @@ body.menu-open .whatsapp-float, body.menu-open .call-float, body.menu-open .to-t
 .svc-notice h3 { font-size: 18px; margin-bottom: 6px; }
 .svc-notice p { color: var(--ink); margin: 0 0 8px; }
 .svc-notice a { font-weight: 700; }
+
+/* ---------- Mumbai area pages ---------- */
+.area-guide .btn-row { justify-content: center; text-align: center; }
+.area-guide .city-tip p + p { margin-top: 10px; }
+.area-guide .city-facts dd a { text-decoration: underline; }

@@ -10,6 +10,7 @@ const rateLimit = require('express-rate-limit');
 const site = require('./config/site');
 const content = require('./data/content');
 const faqData = require('./data/faqs');
+const mumbaiAreas = require('./data/mumbai-areas');
 const { locations, onlineLocations, metroLocations, topLocations, otherLocations } = require('./data/locations');
 const cityDepth = { ...require('./data/metro-content'), ...require('./data/city-depth') };
 const { getLocationContent } = require('./data/location-content');
@@ -104,6 +105,7 @@ const cssVersion = (() => {
 const webp = (src) => src.replace(/(\.(png|jpe?g))+$/i, '.webp');
 app.use((req, res, next) => {
   res.locals.site = site;
+  res.locals.mumbaiAreas = mumbaiAreas;
   res.locals.services = content.services;
   res.locals.coreServices = content.coreServices;
   res.locals.currentPath = req.path;
@@ -246,6 +248,41 @@ app.get('/astrologers-in-india/', (req, res) => {
     ...content,
     faqs: faqData.locationIndex,
     faqHeading: 'Online Consultations – FAQs',
+  });
+});
+
+// Mumbai areas: clients can visit the one office in Andheri East (data/mumbai-areas.js).
+mumbaiAreas.forEach((area) => {
+  const pagePath = `/astrologer-in-${area.slug}/`;
+  const fee = (name) => `₹${content.plans.find((p) => p.name === name).price.toLocaleString('en-IN')}`;
+  const faqs = [
+    ...area.faqs.map(([q, a]) => ({ q, a })),
+    { q: `Who is the astrologer for ${area.area} consultations?`, a: `Alka Chaturvedi, a Vedic astrologer with ${site.stats.years} years of practice, who is also a chartered accountant.` },
+    { q: `How much does an astrologer charge for a consultation from ${area.area}?`, a: `An online consultation is ${fee('Online Consultation Plan')}, a personal consultation is ${fee('Personal Consultation Plan')} and a written astrology package is ${fee('Written Astrology Package')}.` },
+    { q: `Can I consult online from ${area.area} instead of travelling?`, a: 'Yes. Sessions are held by phone, Google Meet or Zoom, and the chart is prepared in the same way.' },
+    { q: 'What should I bring to the consultation?', a: 'Bring your date, exact time and place of birth, any earlier chart you have, and your main question.' },
+    { q: 'What if I do not know my exact birth time?', a: 'Look at your birth certificate or hospital record first. If the time is still uncertain, say so when you book, because some parts of the reading will be less precise.' },
+    { q: `Which services can people in ${area.area} book?`, a: 'Birth chart reading, yearly forecast, kundali matching, muhurat, career and relationship guidance, overseas settlement and Vastu consultation.' },
+    { q: 'Are the predictions guaranteed?', a: 'No. Astrology is offered as guidance, and nobody can honestly guarantee an outcome.' },
+    { q: `How do I book an astrologer from ${area.area}?`, a: `Call ${site.phoneDisplay} or tap Book Consultation to send a WhatsApp message with your birth details and question.` },
+  ];
+  app.get(pagePath, (req, res) => {
+    res.render('pages/mumbai-area', {
+      area,
+      nearAreas: area.near.map((slug) => mumbaiAreas.find((a) => a.slug === slug)),
+      meta: seo.meta({
+        path: pagePath,
+        title: area.title,
+        description: area.description,
+        keywords: `astrologer in ${area.area}, Vedic astrologer near ${area.area}, kundali matching ${area.area}`,
+        image: '/images/About-Home.jpg',
+        crumbs: [{ name: `Astrologer in ${area.area}`, path: pagePath }],
+        schema: [seo.mumbaiAreaServiceSchema({ path: pagePath, area: area.area, description: area.description }), seo.faqPage(faqs, pagePath)],
+      }),
+      ...content,
+      faqs,
+      faqHeading: `Astrologer in ${area.area} – FAQs`,
+    });
   });
 });
 
@@ -503,6 +540,7 @@ const SITEMAP_SECTIONS = {
     { loc: '/terms-and-conditions/', priority: '0.2', changefreq: 'yearly' },
   ],
   locations: () => [
+    ...mumbaiAreas.map((area) => ({ loc: `/astrologer-in-${area.slug}/`, priority: '0.8', changefreq: 'monthly', lastmod: LOCATIONS_DATE, image: '/images/About-Home.jpg' })),
     { loc: '/astrologers-in-india/', priority: '0.8', changefreq: 'monthly', lastmod: LOCATIONS_DATE },
     ...onlineLocations.map((location) => ({ loc: `/astrologer-in-${location.slug}/`, priority: '0.7', changefreq: 'monthly', lastmod: LOCATIONS_DATE })),
   ],
@@ -587,6 +625,7 @@ app.get('/llms.txt', (req, res) => {
       `- Consultation modes: in person (Andheri East, Mumbai), telephone, Google Meet, Zoom\n- Languages: English, Hindi, Marathi\n` +
       `- Consultation plans: ${content.plans.map((p) => `${p.name} ₹${p.price}`).join('; ')}\n` +
       `- In-person consultations: ${site.address.locality}, ${site.address.city}\n` +
+      `- Mumbai areas (visit the Andheri East office or consult online): ${mumbaiAreas.map((a) => a.area).join(', ')}\n` +
       `- Online consultation locations: ${locations.map((location) => location.city).join(', ')}\n\n` +
       `## Services\n` +
       services.map((s) => `- [${s.name}](${seo.abs(`/${s.slug}/`)}): ${s.description}`).join('\n') +

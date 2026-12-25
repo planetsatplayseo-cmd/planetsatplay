@@ -14,6 +14,8 @@
       <ul class="side-links"><% services.forEach(s => { %><li><a href="/<%= s.slug %>/"><%= s.name %></a></li><% }) %></ul></div>
     <div><h2 class="title title--sm">Zodiac Signs</h2>
       <ul class="side-links"><li><a href="/zodiac-signs/">All Zodiac Signs</a></li><% zodiac.forEach(z => { %><li><a href="/zodiac-signs/<%= z.slug %>/"><%= z.name %></a></li><% }) %></ul></div>
+    <div><h2 class="title title--sm">Astrologer by Mumbai Area</h2>
+      <ul class="side-links"><% mumbaiAreas.forEach((a) => { %><li><a href="/astrologer-in-<%= a.slug %>/"><%= a.area %></a></li><% }) %></ul></div>
     <div><h2 class="title title--sm">Astrologer by City</h2>
       <ul class="side-links"><% locations.forEach((location) => { %><li><a href="<%= location.slug === 'mumbai' ? '/' : `/astrologer-in-${location.slug}/` %>"><%= location.city %></a></li><% }) %></ul></div>
   </div>

@@ -10,10 +10,11 @@ const path = require('path');
 const app = require('../server');
 const { services, zodiac } = require('../data/content');
 const { onlineLocations, topLocations } = require('../data/locations');
+const mumbaiAreas = require('../data/mumbai-areas');
 const site = require('../config/site');
 
 const pages = [
-  '/', '/astrologers-in-india/', ...onlineLocations.map((location) => `/astrologer-in-${location.slug}/`),
+  '/', '/astrologers-in-india/', ...mumbaiAreas.map((a) => `/astrologer-in-${a.slug}/`), ...onlineLocations.map((location) => `/astrologer-in-${location.slug}/`),
   '/about/', '/services/', ...services.map((s) => `/${s.slug}/`),
   '/zodiac-signs/', ...zodiac.map((z) => `/zodiac-signs/${z.slug}/`),
   '/reviews/', '/contact/', '/privacy-policy/', '/terms-and-conditions/', '/sitemap/', '/thank-you/',
@@ -101,6 +102,12 @@ const server = app.listen(0, async () => {
   ok(support.body.includes('tel:14416') && support.body.includes('cannot diagnose or cure'), 'anxiety page shows the helpline and the medical notice');
   // public/js/main.js recognises contact links by these prefixes; if a link format changes, click tracking must change too.
   ok(site.phoneHref.startsWith('tel:+91') && site.whatsapp.startsWith('https://wa.me/') && home.body.includes('data-booking href="https://wa.me/') && !home.body.includes('forms.gle'), 'contact links match the click tracking');
+  for (const area of mumbaiAreas) {
+    const r = await get(`/astrologer-in-${area.slug}/`);
+    ok(new RegExp(`<h1[^>]*>Astrologer in ${area.area}`).test(r.body), `${area.area} page targets its area`);
+    ok(r.body.includes('OIA House') && r.body.includes('Reaching the office from'), `${area.area} page says where the office really is`);
+    ok(home.body.includes(`href="/astrologer-in-${area.slug}/"`), `homepage links to ${area.area}`);
+  }
   const cityGuides = new Map();
   for (const location of onlineLocations) {
     const r = await get(`/astrologer-in-${location.slug}/`);

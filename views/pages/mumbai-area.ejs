@@ -1,0 +1,60 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%- include('../partials/page-banner', {
+  heading: `Astrologer in ${area.area}, Mumbai`,
+  sub: 'In person in Chakala, Andheri East, or by phone and video',
+  image: '/images/About-Home.jpg',
+  imageAlt: 'Alka Chaturvedi, Vedic astrologer, at her desk in Andheri East, Mumbai'
+}) %>
+
+<section class="section city-guide area-guide" aria-labelledby="area-heading">
+  <div class="container">
+    <div class="city-guide__head">
+      <p class="eyebrow">Planets At Play · Alka Chaturvedi</p>
+      <h2 class="title" id="area-heading">Vedic Astrology Consultation for <%= area.area %></h2>
+      <% area.intro.forEach((p) => { %><p><%= p %></p><% }) %>
+      <p class="btn-row"><a data-booking href="<%= site.bookingLink('from ' + area.area) %>" target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a> <a href="<%= site.phoneHref %>" class="btn btn--outline">Call <%= site.phoneDisplay %></a></p>
+    </div>
+
+    <h3 class="city-guide__sub">What people in <%= area.area %> can ask about</h3>
+    <div class="city-guide__grid">
+      <% area.topics.forEach(([heading, text, slug]) => { const svc = services.find((s) => s.slug === slug); %>
+      <article class="city-card">
+        <h4><%= heading %></h4>
+        <p><%= text %></p>
+        <a href="/<%= svc.slug %>/">About <%= svc.name %> →</a>
+      </article>
+      <% }) %>
+    </div>
+
+    <div class="city-guide__row">
+      <aside class="city-tip">
+        <h3>Reaching the office from <%= area.area %></h3>
+        <% area.route.forEach((p) => { %><p><%= p %></p><% }) %>
+        <p><a href="<%= site.mapLink %>" target="_blank" rel="noopener">Open the office in Google Maps</a> to check the route and the last stretch before you leave.</p>
+      </aside>
+      <div class="city-facts">
+        <h3>At a glance</h3>
+        <dl>
+          <dt>Astrologer</dt><dd><a href="/about/"><%= site.astrologer %></a>, <%= site.stats.years %> years of practice</dd>
+          <dt>Office</dt><dd><%= site.address.full %></dd>
+          <dt>Consultation modes</dt><dd>In person, phone, Google Meet or Zoom</dd>
+          <dt>Languages</dt><dd>English, Hindi, Marathi</dd>
+          <dt>Fees</dt><dd><%= plans.map((p) => `${p.name} ₹${p.price.toLocaleString('en-IN')}`).join(' · ') %></dd>
+        </dl>
+      </div>
+    </div>
+
+    <nav class="city-nearby" aria-label="Nearby areas">
+      <h3>Nearby areas</h3>
+      <ul>
+        <% nearAreas.forEach((n) => { %><li><a href="/astrologer-in-<%= n.slug %>/">Astrologer in <%= n.area %></a></li><% }) %>
+        <li><a href="/">Astrologer in Mumbai</a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<%- include('../partials/sections', { which: 'faq' }) %>
+<%- include('../partials/footer') %>

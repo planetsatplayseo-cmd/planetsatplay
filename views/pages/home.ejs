@@ -139,7 +139,13 @@
     <% } else { %>
     <h2 class="title">Astrologer in Mumbai: Consult in Andheri East or Online</h2>
     <p>Planets At Play is located at <%= site.address.full %>. Alka Chaturvedi offers in-person consultations for Mumbai-area clients and online consultations for people elsewhere. Call <a href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a> or <a href="/contact/">view the contact details and map</a> to plan your visit.</p>
-    <p>Clients also visit from <%= site.areasServed.slice(1, -1).join(', ') %> and <%= site.areasServed[site.areasServed.length - 1] %>.</p>
+    <nav class="city-nearby" aria-label="Astrologer by Mumbai area">
+      <h3>Find your area in Mumbai</h3>
+      <ul>
+        <% mumbaiAreas.forEach((a) => { %><li><a href="/astrologer-in-<%= a.slug %>/">Astrologer in <%= a.area %></a></li><% }) %>
+        <li><a href="/astrologer-in-thane/">Astrologer in Thane</a></li><li><a href="/astrologer-in-navi-mumbai/">Astrologer in Navi Mumbai</a></li>
+      </ul>
+    </nav>
     <div class="city-facts local-seo__facts">
       <h3>Astrologer in Mumbai – at a glance</h3>
       <dl>

@@ -220,7 +220,7 @@ const terms = [
 
 /* ------------------------------------------------------------------ HTML sitemap */
 const htmlSitemap = [
-  { q: 'What pages are on the Planets At Play website?', a: 'The site has a homepage, About, Services, nine service pages, twelve zodiac sign guides, online consultation pages for 54 cities, Reviews, Contact and policy pages — all listed on this sitemap.' },
+  { q: 'What pages are on the Planets At Play website?', a: 'The site has a homepage, About, Services, nine service pages, twelve zodiac sign guides, pages for 16 Mumbai areas, online consultation pages for 54 cities, Reviews, Contact and policy pages — all listed on this sitemap.' },
   { q: 'Where can I find the astrology services?', a: 'Open Services, or go directly to Birth Chart Reading, Forecast, Kundali Matching, Muhurat, Career Prediction or Vastu Consultation from the Services column of this sitemap.' },
   { q: 'Where can I read about my zodiac sign?', a: 'Use the Zodiac Signs column to open the guide for your sign, or the All Zodiac Signs page for an overview.' },
   { q: 'Is there a page for my city?', a: 'Yes, for 55 Indian cities. Use the Astrologer by City column; Mumbai links to the homepage because the office is in Andheri East.' },

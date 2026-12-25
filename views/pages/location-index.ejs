@@ -12,6 +12,12 @@
       <h2 class="title">Find Online Astrology Consultations by City</h2>
       <p>Planets At Play is based in Andheri East, Mumbai. People in the cities below can enquire about a remote phone or video consultation; these listings do not indicate a local office.</p>
     </div>
+    <nav class="city-nearby" aria-label="Mumbai areas">
+      <h3>Mumbai areas (visit the Andheri East office or consult online)</h3>
+      <ul>
+        <% mumbaiAreas.forEach((a) => { %><li><a href="/astrologer-in-<%= a.slug %>/">Astrologer in <%= a.area %></a></li><% }) %>
+      </ul>
+    </nav>
     <nav class="city-nearby" aria-label="Top cities">
       <h3>Top cities</h3>
       <ul>
