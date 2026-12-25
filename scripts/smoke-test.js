@@ -100,7 +100,7 @@ const server = app.listen(0, async () => {
   const support = await get('/anxiety-depression-guidance/');
   ok(support.body.includes('tel:14416') && support.body.includes('cannot diagnose or cure'), 'anxiety page shows the helpline and the medical notice');
   // public/js/main.js recognises contact links by these prefixes; if a link format changes, click tracking must change too.
-  ok(site.phoneHref.startsWith('tel:+91') && site.whatsapp.startsWith('https://wa.me/') && site.bookingUrl.startsWith('https://forms.gle/'), 'contact links match the click tracking');
+  ok(site.phoneHref.startsWith('tel:+91') && site.whatsapp.startsWith('https://wa.me/') && home.body.includes('data-booking href="https://wa.me/') && !home.body.includes('forms.gle'), 'contact links match the click tracking');
   const cityGuides = new Map();
   for (const location of onlineLocations) {
     const r = await get(`/astrologer-in-${location.slug}/`);

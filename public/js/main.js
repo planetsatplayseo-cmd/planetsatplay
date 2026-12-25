@@ -85,10 +85,11 @@
   }
 
   /* Google Analytics: phone, WhatsApp and booking clicks, with the city page and where on the page the link sits */
-  function contactEvent(href) {
+  function contactEvent(a) {
+    var href = a.getAttribute('href');
+    if (a.hasAttribute('data-booking')) return 'booking_click'; // booking buttons also open WhatsApp
     if (/^tel:\+91/.test(href)) return 'phone_click'; // our own number, not the short-code helplines
     if (/^https:\/\/wa\.me\//.test(href)) return 'whatsapp_click';
-    if (/^https:\/\/forms\.gle\//.test(href)) return 'booking_click';
     return '';
   }
   function placement(a) {
@@ -100,7 +101,7 @@
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    var name = a && contactEvent(a.getAttribute('href'));
+    var name = a && contactEvent(a);
     if (!name || typeof window.gtag !== 'function') return;
     var city = location.pathname.match(/^\/astrologer-in-([a-z-]+)\/$/);
     window.gtag('event', name, {

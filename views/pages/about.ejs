@@ -18,7 +18,7 @@
       <ul class="chev-list">
         <% aboutServices.forEach(s => { %><li><svg class="ico"><use href="#i-chev"/></svg><%= s %></li><% }) %>
       </ul>
-      <a href="<%= site.bookingUrl %>" target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a>
+      <a data-booking href="<%= site.bookingLink() %>" target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a>
     </div>
   </div>
 </section>

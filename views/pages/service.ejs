@@ -11,7 +11,7 @@
       <% if (svc.notice) { %><div class="svc-notice" role="note"><h3><%= svc.notice.title %></h3><p><%= svc.notice.text %></p><p><a href="tel:14416">Call Tele-MANAS 14416</a> · <a href="tel:112">Emergency 112</a></p></div><% } %>
       <% svc.intro.forEach(p => { %><p><%= p %></p><% }) %>
       <div class="btn-row">
-        <a href="<%= site.bookingUrl %>" target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a>
+        <a data-booking href="<%= site.bookingLink(svc.notice ? '' : svc.name) %>" target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a>
         <a href="<%= site.phoneHref %>" class="btn btn--outline">Call <%= site.phoneDisplay %></a>
       </div>
     </div>

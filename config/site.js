@@ -62,7 +62,10 @@ const site = {
     youtube: 'https://www.youtube.com/@planetsatplay',
   },
 
-  bookingUrl: 'https://forms.gle/AfdcsFJqTrc3V1pd9',
+  // Booking buttons open WhatsApp with a ready-made message. The Google Form (https://forms.gle/AfdcsFJqTrc3V1pd9)
+  // asked visitors to sign in; once it is open to everyone, return its address here to switch back.
+  bookingLink: (topic) => 'https://wa.me/919821014802?text=' + encodeURIComponent(
+    `Hello Planets At Play, I would like to book ${topic ? `a consultation (${topic})` : 'a consultation'} with Alka Chaturvedi.`),
 
   areasServed: [
     'Mumbai', 'Andheri', 'Bandra', 'Powai', 'Goregaon', 'Borivali', 'Kandivali', 'Dadar',

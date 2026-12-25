@@ -60,7 +60,7 @@
       <ul>
         <% p.features.forEach(f => { %><li><%= f %></li><% }) %>
       </ul>
-      <a class="btn <%= p.featured ? 'btn--light' : 'btn--primary' %>" href="<%= site.bookingUrl %>" target="_blank" rel="noopener">Book Appointment</a>
+      <a class="btn <%= p.featured ? 'btn--light' : 'btn--primary' %>" data-booking href="<%= site.bookingLink(p.name) %>" target="_blank" rel="noopener">Book Appointment</a>
     </article>
     <% }) %>
     <div class="pricing__intro">
